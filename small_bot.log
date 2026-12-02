@@ -1470,3 +1470,39 @@ alpaca.common.exceptions.APIError: {"available":"0","code":40310000,"existing_qt
 2026-12-01 15:00:22 ET  INFO     ---- Day trader 2026-12-01 phase close (dry_run=False); entries until 15:30, flat at 15:55 ----
 2026-12-01 15:55:32 ET  INFO     End of day: all day-trade positions closed
 2026-12-01 15:55:32 ET  INFO     Account at the close: $983.78 (started the day at $986.15)
+2026-12-02 09:12:26 ET  INFO     ---- Day trader 2026-12-02 phase day (dry_run=False); entries until 15:30, flat at 15:55 ----
+2026-12-02 09:14:34 ET  INFO     Prepared 502 stocks before the open
+2026-12-02 09:35:05 ET  INFO     Stocks in play for 2026-12-02: BDX(l,12.31x), CSGP(s,10.91x), SJM(s,7.94x), ICE(l,7.86x), KMB(l,6.71x), SYF(l,6.68x), OKTA(s,6.07x), CBOE(l,6.05x), LEN(s,5.5x), TEL(s,4.57x), NTAP(l,4.54x), LYV(s,4.24x), APO(l,4.09x), MRVL(l,4.06x), FOXA(s,3.76x), ARE(s,3.55x), FANG(l,3.46x), MRSH(l,3.19x), APTV(s,3.04x), CI(l,3.0x)
+2026-12-02 09:35:05 ET  INFO     Breakout: buy BDX x0.9167 at market (level 214.74, last 214.74, rank 1, rvol 12.3)
+2026-12-02 09:35:06 ET  INFO     Breakout: buy CI x0.7227 at market (level 271.81, last 272.36, rank 20, rvol 3.0)
+2026-12-02 09:35:09 ET  INFO     Entry filled: long BDX x0.9167 @ 214.90 -> stop 214.45
+2026-12-02 09:35:09 ET  INFO     Entry filled: long CI x0.7227 @ 272.53 -> stop 271.72
+2026-12-02 09:37:16 ET  INFO     Breakout: buy FANG x1.0235 at market (level 191.19, last 192.02, rank 17, rvol 3.5)
+2026-12-02 09:37:19 ET  INFO     Entry filled: long FANG x1.0235 @ 192.23 -> stop 191.74
+2026-12-02 09:37:34 ET  INFO     Breakout: buy KMB x1.8184 at market (level 107.97, last 108.06, rank 5, rvol 6.7)
+2026-12-02 09:37:37 ET  INFO     Entry filled: long KMB x1.8184 @ 108.06 -> stop 107.82
+2026-12-02 09:38:43 ET  INFO     Breakout: buy MRVL x1.2982 at market (level 151.12, last 151.20, rank 14, rvol 4.1)
+2026-12-02 09:38:46 ET  INFO     Entry filled: long MRVL x1.2982 @ 151.24 -> stop 149.79
+2026-12-02 09:39:51 ET  INFO     Breakeven: long MRVL reached 152.69 (+1R); stop moved to 151.24
+2026-12-02 09:41:30 ET  INFO     Breakout: buy SYF x2.9205 at market (level 67.27, last 67.31, rank 6, rvol 6.7)
+2026-12-02 09:41:33 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"67.2","message":"stop price must be less than current price","stop_price":"67.23"}
+2026-12-02 09:41:36 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"67.2","message":"stop price must be less than current price","stop_price":"67.23"}
+2026-12-02 09:41:40 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"67.2","message":"stop price must be less than current price","stop_price":"67.23"}
+2026-12-02 09:41:43 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"67.2","message":"stop price must be less than current price","stop_price":"67.23"}
+2026-12-02 09:41:46 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"67.2","message":"stop price must be less than current price","stop_price":"67.23"}
+2026-12-02 09:41:49 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"67.2","message":"stop price must be less than current price","stop_price":"67.23"}
+2026-12-02 09:41:52 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"67.2","message":"stop price must be less than current price","stop_price":"67.23"}
+2026-12-02 09:41:55 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"67.2","message":"stop price must be less than current price","stop_price":"67.23"}
+2026-12-02 09:41:58 ET  INFO     Entry filled: long SYF x2.9205 @ 67.42 -> stop 67.23
+2026-12-02 09:43:00 ET  INFO     Breakout: buy APO x1.5427 at market (level 127.02, last 127.31, rank 13, rvol 4.1)
+2026-12-02 09:43:03 ET  INFO     Entry filled: long APO x1.5427 @ 127.32 -> stop 126.90
+2026-12-02 09:44:58 ET  INFO     Breakout: buy NTAP x1.14 at market (level 171.94, last 172.23, rank 11, rvol 4.5)
+2026-12-02 09:45:01 ET  INFO     Entry filled: long NTAP x1.14 @ 172.34 -> stop 171.26
+2026-12-02 09:46:22 ET  INFO     Breakeven: long SYF reached 67.61 (+1R); stop moved to 67.42
+2026-12-02 10:01:45 ET  INFO     Breakout: buy ICE x1.0861 at market (level 181.12, last 181.12, rank 4, rvol 7.9)
+2026-12-02 10:01:48 ET  INFO     Entry filled: long ICE x1.0861 @ 181.18 -> stop 180.83
+2026-12-02 10:12:55 ET  INFO     Breakout: buy MRSH x0.9184 at market (level 213.70, last 214.03, rank 18, rvol 3.2)
+2026-12-02 10:12:58 ET  INFO     Entry filled: long MRSH x0.9184 @ 214.05 -> stop 213.60
+2026-12-02 15:00:39 ET  INFO     ---- Day trader 2026-12-02 phase close (dry_run=False); entries until 15:30, flat at 15:55 ----
+2026-12-02 15:55:36 ET  INFO     End of day: all day-trade positions closed
+2026-12-02 15:55:36 ET  INFO     Account at the close: $977.09 (started the day at $984.38)
