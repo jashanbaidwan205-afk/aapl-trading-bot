@@ -4757,3 +4757,99 @@ alpaca.common.exceptions.APIError: {"available":"0","code":40310000,"existing_qt
 2026-12-03 15:30:01 ET  WARNING  Management pass failed: {"code":42210000,"message":"asset \"BF-B\" not found"}
 2026-12-03 15:55:27 ET  INFO     End of day: all day-trade positions closed
 2026-12-03 15:55:27 ET  INFO     Account at the close: $973.34 (started the day at $976.60)
+2026-12-04 09:12:24 ET  INFO     ---- Day trader 2026-12-04 phase day (dry_run=False); entries until 15:30, flat at 15:55 ----
+2026-12-04 09:14:22 ET  INFO     Prepared 501 stocks before the open
+2026-12-04 09:35:05 ET  INFO     Stocks in play for 2026-12-04: NRG(l,19.52x), VRSN(l,7.87x), COO(l,7.57x), STT(l,7.51x), VRSK(l,6.67x), AKAM(l,6.49x), VEEV(l,6.32x), EW(l,5.85x), D(s,5.28x), ROL(s,5.24x), ABT(l,5.1x), XEL(l,5.1x), JNJ(s,4.19x), EXE(l,4.13x), IFF(l,4.01x), ORCL(l,3.86x), FTNT(l,3.49x), CMI(s,3.37x), APTV(s,3.11x), ZTS(l,3.09x)
+2026-12-04 09:35:12 ET  INFO     Breakout: buy FTNT x1.116 at market (level 174.94, last 175.05, rank 17, rvol 3.5)
+2026-12-04 09:35:33 ET  INFO     Entry filled: long FTNT x1.116 @ 174.75 -> stop 173.97
+2026-12-04 09:35:39 ET  INFO     Breakout: buy ZTS x2.4266 at market (level 80.53, last 80.53, rank 20, rvol 3.1)
+2026-12-04 09:35:42 ET  INFO     Breakout with no room: long VEEV @ 264.34 (limit full)
+2026-12-04 09:35:55 ET  INFO     Breakout with no room: long AKAM @ 107.41 (limit full)
+2026-12-04 09:35:58 ET  INFO     Entry filled: long ZTS x2.4266 @ 80.63 -> stop 80.38
+2026-12-04 09:36:01 ET  INFO     Breakout with no room: long COO @ 60.68 (limit full)
+2026-12-04 09:36:07 ET  INFO     Breakout with no room: long EW @ 106.25 (limit full)
+2026-12-04 09:36:19 ET  INFO     Breakeven: long FTNT reached 175.53 (+1R); stop moved to 174.75
+2026-12-04 09:37:02 ET  INFO     Breakeven: long ZTS reached 80.88 (+1R); stop moved to 80.63
+2026-12-04 09:38:12 ET  INFO     Breakout with no room: long VRSK @ 203.97 (limit full)
+2026-12-04 09:38:12 ET  INFO     Breakout with no room: long IFF @ 86.00 (limit full)
+2026-12-04 09:38:24 ET  INFO     Breakout: buy VRSN x0.5784 at market (level 338.01, last 338.25, rank 2, rvol 7.9)
+2026-12-04 09:38:27 ET  INFO     Entry filled: long VRSN x0.5784 @ 338.35 -> stop 337.53
+2026-12-04 09:45:09 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.05","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:45:13 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.05","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:45:16 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.05","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:45:19 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.05","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:45:22 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.05","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:45:25 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.04","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:45:28 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.04","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:45:31 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.06","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:45:34 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.06","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:45:37 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.06","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:45:40 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.06","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:45:44 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.06","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:45:47 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.06","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:45:50 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.06","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:45:53 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.06","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:45:56 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.06","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:45:59 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.06","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:46:02 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.06","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:46:05 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.06","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:46:08 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.06","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:46:11 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.06","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:46:14 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.06","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:46:17 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.06","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:46:20 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.06","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:46:23 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.06","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:46:26 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.06","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:46:29 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.06","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:46:33 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.06","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:46:36 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.06","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:46:39 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.06","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:46:42 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.08","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:46:45 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.11","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:46:48 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.11","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:46:51 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.11","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:46:54 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.11","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:46:57 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.08","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:47:00 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.11","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:47:03 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.08","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:47:06 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.08","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:47:09 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.08","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:47:12 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.08","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:47:15 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.08","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:47:18 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.08","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:47:21 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.08","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:47:24 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.09","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:47:28 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.09","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:47:31 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.09","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:47:34 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.1","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:47:37 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.1","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:47:40 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.1","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:47:43 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.1","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:47:46 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.1","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:47:49 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.12","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:47:52 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.12","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:47:55 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.12","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:47:58 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.12","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:48:01 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.12","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:48:04 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.13","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:48:07 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.14","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:48:07 ET  INFO     Breakout with no room: long EXE @ 86.33 (limit full)
+2026-12-04 09:48:10 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.14","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:48:13 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.14","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:48:16 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.14","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:48:19 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.14","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:48:22 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.14","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:48:26 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.14","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:48:29 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.14","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:48:32 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.14","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:48:35 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.14","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:48:38 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.14","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:48:41 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.14","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:48:44 ET  WARNING  Could not move VRSN's stop to breakeven: {"code":42210000,"market_price":"338.16","message":"stop price must be less than current price","stop_price":"338.35"}
+2026-12-04 09:48:47 ET  INFO     Breakeven: long VRSN reached 339.17 (+1R); stop moved to 338.35
+2026-12-04 09:53:00 ET  INFO     Breakout with no room: long NRG @ 99.76 (limit full)
+2026-12-04 10:51:57 ET  INFO     Breakout: buy ABT x1.8754 at market (level 104.67, last 104.69, rank 11, rvol 5.1)
+2026-12-04 10:52:00 ET  INFO     Entry filled: long ABT x1.8754 @ 104.75 -> stop 104.45
+2026-12-04 15:00:19 ET  INFO     ---- Day trader 2026-12-04 phase close (dry_run=False); entries until 15:30, flat at 15:55 ----
+2026-12-04 15:55:25 ET  INFO     End of day: all day-trade positions closed
+2026-12-04 15:55:25 ET  INFO     Account at the close: $976.35 (started the day at $976.82)
