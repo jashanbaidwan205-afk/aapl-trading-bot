@@ -8753,3 +8753,45 @@ alpaca.common.exceptions.APIError: {"available":"32","code":40310000,"existing_q
 2026-12-03 15:55:22 ET  INFO     Flatten: sell AKAM x190
 2026-12-03 15:55:22 ET  INFO     Flatten: buy NDAQ x63
 2026-12-03 15:55:37 ET  INFO     End of day: STILL OPEN: {'AKAM': {'qty': 190.0, 'market_value': 19346.75, 'avg_entry_price': 100.1}, 'NDAQ': {'qty': -63.0, 'market_value': -7033.95, 'avg_entry_price': 110.64}}
+2026-12-04 09:12:28 ET  INFO     ---- Day trader 2026-12-04 phase day (dry_run=False); entries until 15:30, flat at 15:55 ----
+2026-12-04 09:14:34 ET  INFO     Prepared 500 stocks before the open
+2026-12-04 09:35:05 ET  INFO     Stocks in play for 2026-12-04: NRG(l,19.52x), VRSN(l,7.87x), COO(l,7.57x), STT(l,7.51x), VRSK(l,6.67x), AKAM(l,6.49x), VEEV(l,6.32x), EW(l,5.85x), D(s,5.28x), ROL(s,5.24x), ABT(l,5.1x), XEL(l,5.1x), JNJ(s,4.19x), EXE(l,4.13x), IFF(l,4.01x), ORCL(l,3.86x), FTNT(l,3.49x), CMI(s,3.37x), APTV(s,3.11x), ZTS(l,3.09x)
+2026-12-04 09:35:12 ET  INFO     Breakout: buy FTNT x112 at market (level 174.94, last 175.05, rank 17, rvol 3.5)
+2026-12-04 09:35:28 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"173.63","message":"stop price must be less than current price","stop_price":"173.76"}
+2026-12-04 09:35:31 ET  INFO     Entry filled: long FTNT x112 @ 174.54 -> stop 173.76
+2026-12-04 09:35:37 ET  INFO     Breakout: buy ZTS x243 at market (level 80.53, last 80.53, rank 20, rvol 3.1)
+2026-12-04 09:35:43 ET  INFO     Breakout with no room: long VEEV @ 264.34 (limit full)
+2026-12-04 09:35:53 ET  INFO     Entry filled: long ZTS x243 @ 80.64 -> stop 80.39
+2026-12-04 09:35:53 ET  INFO     Breakout with no room: short CMI @ 444.98 (limit full)
+2026-12-04 09:35:53 ET  INFO     Breakout with no room: short APTV @ 37.78 (limit full)
+2026-12-04 09:35:56 ET  INFO     Breakout with no room: long AKAM @ 107.41 (limit full)
+2026-12-04 09:36:02 ET  INFO     Breakout with no room: long COO @ 60.68 (limit full)
+2026-12-04 09:36:05 ET  INFO     Breakout with no room: long EW @ 106.25 (limit full)
+2026-12-04 09:36:14 ET  INFO     Breakout with no room: short D @ 69.69 (limit full)
+2026-12-04 09:36:18 ET  INFO     Breakeven: long FTNT reached 175.32 (+1R); stop moved to 174.54
+2026-12-04 09:37:01 ET  INFO     Breakeven: long ZTS reached 80.89 (+1R); stop moved to 80.64
+2026-12-04 09:38:09 ET  INFO     Breakout with no room: long VRSK @ 203.97 (limit full)
+2026-12-04 09:38:09 ET  INFO     Breakout with no room: long IFF @ 86.00 (limit full)
+2026-12-04 09:38:24 ET  INFO     Breakout with no room: long VRSN @ 338.25 (limit full)
+2026-12-04 09:48:05 ET  INFO     Breakout: buy EXE x227 at market (level 86.22, last 86.33, rank 14, rvol 4.1)
+2026-12-04 09:48:08 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"86.15","message":"stop price must be less than current price","stop_price":"86.21"}
+2026-12-04 09:48:11 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"86.17","message":"stop price must be less than current price","stop_price":"86.21"}
+2026-12-04 09:48:14 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"86.17","message":"stop price must be less than current price","stop_price":"86.21"}
+2026-12-04 09:48:17 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"86.18","message":"stop price must be less than current price","stop_price":"86.21"}
+2026-12-04 09:48:20 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"86.18","message":"stop price must be less than current price","stop_price":"86.21"}
+2026-12-04 09:48:23 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"86.2","message":"stop price must be less than current price","stop_price":"86.21"}
+2026-12-04 09:48:26 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"86.2","message":"stop price must be less than current price","stop_price":"86.21"}
+2026-12-04 09:48:30 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"86.2","message":"stop price must be less than current price","stop_price":"86.21"}
+2026-12-04 09:48:33 ET  INFO     Entry filled: long EXE x227 @ 86.44 -> stop 86.21
+2026-12-04 09:53:02 ET  INFO     Breakout: buy NRG x196 at market (level 99.83, last 99.76, rank 1, rvol 19.5)
+2026-12-04 09:53:05 ET  WARNING  Management pass failed: {"code":40310000,"existing_order_id":"f4fa8483-fb4a-4c64-9ba5-62b3d1b7940a","message":"potential wash trade detected. use complex orders","reject_reason":"opposite side market/stop order exists"}
+2026-12-04 09:53:08 ET  WARNING  Management pass failed: {"code":40310000,"existing_order_id":"f4fa8483-fb4a-4c64-9ba5-62b3d1b7940a","message":"potential wash trade detected. use complex orders","reject_reason":"opposite side market/stop order exists"}
+2026-12-04 09:53:11 ET  INFO     Entry filled: long NRG x196 @ 99.83 -> stop 99.35
+2026-12-04 10:51:57 ET  INFO     Breakout: buy ABT x187 at market (level 104.67, last 104.69, rank 11, rvol 5.1)
+2026-12-04 10:52:00 ET  INFO     Entry filled: long ABT x187 @ 104.75 -> stop 104.45
+2026-12-04 11:23:07 ET  INFO     Breakout: sell ROL x524 at market (level 37.37, last 37.37, rank 10, rvol 5.2)
+2026-12-04 11:23:10 ET  WARNING  Management pass failed: {"code":40310000,"existing_order_id":"c3a2a300-d8e3-48f8-8276-b351b80676b1","message":"potential wash trade detected. use complex orders","reject_reason":"opposite side market/stop order exists"}
+2026-12-04 11:23:13 ET  WARNING  Management pass failed: {"code":40310000,"existing_order_id":"c3a2a300-d8e3-48f8-8276-b351b80676b1","message":"potential wash trade detected. use complex orders","reject_reason":"opposite side market/stop order exists"}
+2026-12-04 11:23:16 ET  INFO     Entry filled: short ROL x524 @ 37.36 -> stop 37.45
+2026-12-04 15:00:27 ET  INFO     ---- Day trader 2026-12-04 phase close (dry_run=False); entries until 15:30, flat at 15:55 ----
+2026-12-04 15:55:26 ET  INFO     End of day: all day-trade positions closed
