@@ -4853,3 +4853,30 @@ alpaca.common.exceptions.APIError: {"available":"0","code":40310000,"existing_qt
 2026-12-04 15:00:19 ET  INFO     ---- Day trader 2026-12-04 phase close (dry_run=False); entries until 15:30, flat at 15:55 ----
 2026-12-04 15:55:25 ET  INFO     End of day: all day-trade positions closed
 2026-12-04 15:55:25 ET  INFO     Account at the close: $976.35 (started the day at $976.82)
+2026-12-07 09:12:24 ET  INFO     ---- Day trader 2026-12-07 phase day (dry_run=False); entries until 15:30, flat at 15:55 ----
+2026-12-07 09:14:18 ET  INFO     Prepared 503 stocks before the open
+2026-12-07 09:35:05 ET  INFO     Stocks in play for 2026-12-07: CVNA(l,18.81x), LYB(s,8.21x), VRSK(s,7.47x), JCI(s,5.94x), TSLA(s,5.85x), NI(l,5.34x), IP(l,4.38x), DUK(l,3.8x), MDLZ(s,3.58x), WEC(l,3.01x), SNPS(s,2.9x), RCL(l,2.83x), FTNT(s,2.73x), INCY(l,2.65x), EOG(l,2.52x), EMR(s,2.51x), PFE(l,2.47x), BKR(l,2.44x), MAS(l,2.42x), TWLO(s,2.37x)
+2026-12-07 09:35:06 ET  INFO     Breakout: buy EOG x1.2839 at market (level 151.97, last 151.97, rank 15, rvol 2.5)
+2026-12-07 09:35:06 ET  INFO     Breakout: buy BKR x3.9617 at market (level 49.24, last 49.26, rank 18, rvol 2.4)
+2026-12-07 09:36:00 ET  INFO     Breakout with no room: long NI @ 44.93 (limit full)
+2026-12-07 09:36:22 ET  INFO     Entry filled: long EOG x1.2839 @ 152.02 -> stop 151.64
+2026-12-07 09:36:35 ET  WARNING  Management pass failed: {"code":40310000,"existing_order_id":"9c56519f-4629-49d7-8bf7-cb73dde9a2f0","message":"potential wash trade detected. use complex orders","reject_reason":"opposite side market/stop order exists"}
+2026-12-07 09:36:38 ET  WARNING  Management pass failed: {"code":40310000,"existing_order_id":"9c56519f-4629-49d7-8bf7-cb73dde9a2f0","message":"potential wash trade detected. use complex orders","reject_reason":"opposite side market/stop order exists"}
+2026-12-07 09:36:41 ET  WARNING  Management pass failed: {"code":40310000,"existing_order_id":"9c56519f-4629-49d7-8bf7-cb73dde9a2f0","message":"potential wash trade detected. use complex orders","reject_reason":"opposite side market/stop order exists"}
+2026-12-07 09:36:44 ET  WARNING  Management pass failed: {"code":40310000,"existing_order_id":"9c56519f-4629-49d7-8bf7-cb73dde9a2f0","message":"potential wash trade detected. use complex orders","reject_reason":"opposite side market/stop order exists"}
+2026-12-07 09:36:48 ET  WARNING  Management pass failed: {"code":40310000,"existing_order_id":"9c56519f-4629-49d7-8bf7-cb73dde9a2f0","message":"potential wash trade detected. use complex orders","reject_reason":"opposite side market/stop order exists"}
+2026-12-07 09:36:51 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"49.23","message":"stop price must be less than current price","stop_price":"49.25"}
+2026-12-07 09:36:54 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"49.23","message":"stop price must be less than current price","stop_price":"49.23"}
+2026-12-07 09:36:57 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"49.23","message":"stop price must be less than current price","stop_price":"49.23"}
+2026-12-07 09:37:00 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"49.23","message":"stop price must be less than current price","stop_price":"49.23"}
+2026-12-07 09:37:03 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"49.23","message":"stop price must be less than current price","stop_price":"49.23"}
+2026-12-07 09:37:07 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"49.23","message":"stop price must be less than current price","stop_price":"49.23"}
+2026-12-07 09:37:10 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"49.23","message":"stop price must be less than current price","stop_price":"49.23"}
+2026-12-07 09:37:13 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"49.23","message":"stop price must be less than current price","stop_price":"49.23"}
+2026-12-07 09:37:16 ET  INFO     Entry filled: long BKR x3.9617 @ 49.39 -> stop 49.23
+2026-12-07 09:45:39 ET  INFO     Breakout: buy CVNA x2.6228 at market (level 74.28, last 74.28, rank 1, rvol 18.8)
+2026-12-07 09:45:43 ET  WARNING  Management pass failed: {"code":40310000,"existing_order_id":"4ceb3330-121d-446b-84a2-fe65fd491cb9","message":"potential wash trade detected. use complex orders","reject_reason":"opposite side market/stop order exists"}
+2026-12-07 09:45:46 ET  INFO     Entry filled: long CVNA x2.6228 @ 74.29 -> stop 73.92
+2026-12-07 15:00:28 ET  INFO     ---- Day trader 2026-12-07 phase close (dry_run=False); entries until 15:30, flat at 15:55 ----
+2026-12-07 15:55:33 ET  INFO     End of day: all day-trade positions closed
+2026-12-07 15:55:33 ET  INFO     Account at the close: $971.20 (started the day at $975.67)
