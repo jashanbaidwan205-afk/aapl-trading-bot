@@ -9254,3 +9254,166 @@ alpaca.common.exceptions.APIError: {"available":"0","code":40310000,"existing_qt
 2026-12-08 11:03:47 ET  INFO     Breakeven: long JNJ reached 269.64 (+1R); stop moved to 269.05
 2026-12-08 15:00:28 ET  INFO     ---- Day trader 2026-12-08 phase close (dry_run=False); entries until 15:30, flat at 15:55 ----
 2026-12-08 15:55:37 ET  INFO     End of day: all day-trade positions closed
+2026-12-09 09:07:57 ET  INFO     ---- Day trader 2026-12-09 phase day (dry_run=False); entries until 15:30, flat at 15:55 ----
+2026-12-09 09:09:57 ET  INFO     Prepared 503 stocks before the open
+2026-12-09 09:35:06 ET  INFO     Stocks in play for 2026-12-09: FIS(l,12.79x), TFC(l,11.2x), LULU(s,9.98x), PNC(l,9.81x), PNW(s,7.73x), RTX(s,6.75x), INCY(l,6.7x), VMC(l,5.67x), SRE(l,5.29x), VLO(s,5.25x), MRSH(s,4.95x), YUM(s,4.92x), INVH(s,4.72x), DHR(s,4.14x), SPG(s,3.68x), A(s,3.51x), APP(l,3.49x), EMR(l,3.48x), SNPS(s,3.34x), OMC(s,3.08x)
+2026-12-09 09:35:07 ET  INFO     Breakout: sell LULU x208 at market (level 93.00, last 92.71, rank 3, rvol 10.0)
+2026-12-09 09:35:08 ET  INFO     Breakout: buy SRE x238 at market (level 80.98, last 80.98, rank 9, rvol 5.3)
+2026-12-09 09:35:08 ET  INFO     Breakout with no room: short A @ 182.09 (limit full)
+2026-12-09 09:35:15 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"93.71","message":"stop price must be greater than current price","stop_price":"93.13"}
+2026-12-09 09:35:18 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"93.71","message":"stop price must be greater than current price","stop_price":"93.13"}
+2026-12-09 09:35:22 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"93.45","message":"stop price must be greater than current price","stop_price":"93.13"}
+2026-12-09 09:35:25 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"93.45","message":"stop price must be greater than current price","stop_price":"93.13"}
+2026-12-09 09:35:28 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"93.71","message":"stop price must be greater than current price","stop_price":"93.13"}
+2026-12-09 09:35:32 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"93.65","message":"stop price must be greater than current price","stop_price":"93.13"}
+2026-12-09 09:35:35 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"93.64","message":"stop price must be greater than current price","stop_price":"93.13"}
+2026-12-09 09:35:38 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"93.58","message":"stop price must be greater than current price","stop_price":"93.13"}
+2026-12-09 09:35:41 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"93.56","message":"stop price must be greater than current price","stop_price":"93.13"}
+2026-12-09 09:35:44 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"93.38","message":"stop price must be greater than current price","stop_price":"93.13"}
+2026-12-09 09:35:47 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"93.38","message":"stop price must be greater than current price","stop_price":"93.13"}
+2026-12-09 09:35:50 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"93.47","message":"stop price must be greater than current price","stop_price":"93.13"}
+2026-12-09 09:35:54 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"93.26","message":"stop price must be greater than current price","stop_price":"93.13"}
+2026-12-09 09:35:57 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"93.23","message":"stop price must be greater than current price","stop_price":"93.13"}
+2026-12-09 09:36:00 ET  INFO     Entry filled: short LULU x208 @ 92.66 -> stop 93.13
+2026-12-09 09:36:00 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.78","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:36:03 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.78","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:36:06 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.78","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:36:09 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.78","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:36:12 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.78","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:36:15 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.78","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:36:18 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.78","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:36:22 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.78","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:36:25 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.78","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:36:28 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.78","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:36:31 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.78","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:36:34 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.78","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:36:37 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.81","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:36:40 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.81","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:36:43 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.81","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:36:46 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.81","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:36:49 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.81","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:36:52 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.81","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:36:55 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.81","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:36:58 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.81","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:37:02 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.81","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:37:05 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.81","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:37:08 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.81","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:37:11 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.81","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:37:14 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.81","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:37:17 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.81","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:37:20 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.84","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:37:23 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.84","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:37:26 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.84","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:37:29 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.84","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:37:32 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.84","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:37:35 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.84","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:37:38 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.84","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:37:42 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.84","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:37:45 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.84","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:37:48 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.84","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:37:51 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.84","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:37:54 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.84","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:37:57 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.84","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:38:00 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.84","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:38:03 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.84","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:38:06 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.81","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:38:09 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.81","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:38:13 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.81","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:38:16 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.82","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:38:19 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.82","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:38:22 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.82","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:38:25 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.84","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:38:28 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.84","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:38:31 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.84","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:38:34 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.76","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:38:37 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.76","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:38:40 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.76","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:38:43 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.76","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:38:46 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.76","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:38:49 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.76","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:38:52 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.76","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:38:55 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.76","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:38:58 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.76","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:39:01 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.76","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:39:05 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.76","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:39:08 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.76","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:39:11 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.76","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:39:14 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.76","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:39:17 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.76","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:39:20 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.76","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:39:23 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.76","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:39:26 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.76","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:39:29 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.76","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:39:32 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.76","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:39:35 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.76","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:39:38 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.76","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:39:41 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.76","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:39:44 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.76","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:39:47 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.76","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:39:50 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.76","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:39:53 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.76","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:39:57 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.76","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:40:00 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.86","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:40:04 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.86","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:40:08 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"80.86","message":"stop price must be less than current price","stop_price":"80.92"}
+2026-12-09 09:40:11 ET  INFO     Entry filled: long SRE x238 @ 81.06 -> stop 80.92
+2026-12-09 09:40:11 ET  INFO     Breakeven: short LULU reached 92.19 (+1R); stop moved to 92.66
+2026-12-09 09:40:11 ET  INFO     Breakout with no room: short PNW @ 101.32 (limit full)
+2026-12-09 09:40:11 ET  INFO     Breakout with no room: long VMC @ 284.36 (limit full)
+2026-12-09 09:40:11 ET  INFO     Breakout with no room: short VLO @ 341.48 (limit full)
+2026-12-09 09:40:11 ET  INFO     Breakout with no room: short DHR @ 231.92 (limit full)
+2026-12-09 09:40:11 ET  INFO     Breakout with no room: short SPG @ 229.62 (limit full)
+2026-12-09 09:40:11 ET  INFO     Breakout with no room: short SNPS @ 442.28 (limit full)
+2026-12-09 09:42:02 ET  INFO     Breakout: buy FIS x768 at market (level 25.18, last 25.15, rank 1, rvol 12.8)
+2026-12-09 09:42:02 ET  INFO     Breakout: buy EMR x119 at market (level 161.44, last 161.47, rank 18, rvol 3.5)
+2026-12-09 09:42:05 ET  INFO     Entry filled: long FIS x768 @ 25.18 -> stop 25.08
+2026-12-09 09:42:05 ET  WARNING  Management pass failed: {"code":40310000,"existing_order_id":"24a992f0-039c-4155-9f92-10e90a95c8f6","message":"potential wash trade detected. use complex orders","reject_reason":"opposite side market/stop order exists"}
+2026-12-09 09:42:08 ET  WARNING  Management pass failed: {"code":42210000,"market_price":"161.1","message":"stop price must be less than current price","stop_price":"161.11"}
+2026-12-09 09:42:11 ET  INFO     Entry filled: long EMR x119 @ 161.67 -> stop 161.11
+2026-12-09 09:44:35 ET  INFO     Breakeven: long FIS reached 25.28 (+1R); stop moved to 25.18
+2026-12-09 09:45:05 ET  INFO     Breakout: buy TFC x426 at market (level 45.27, last 45.30, rank 2, rvol 11.2)
+2026-12-09 09:45:05 ET  INFO     Breakout with no room: long INCY @ 116.91 (limit full)
+2026-12-09 09:45:09 ET  WARNING  Management pass failed: {"code":40310000,"existing_order_id":"4a02fa9c-2411-4cd1-ac68-6828d79bb8b8","message":"potential wash trade detected. use complex orders","reject_reason":"opposite side market/stop order exists"}
+2026-12-09 09:45:13 ET  INFO     Entry filled: long TFC x424 @ 45.33 -> stop 45.21
+2026-12-09 09:45:17 ET  INFO     Breakout with no room: long PNC @ 210.84 (limit full)
+2026-12-09 12:39:04 ET  INFO     Breakout: sell OMC x204 at market (level 94.42, last 94.39, rank 20, rvol 3.1)
+2026-12-09 12:39:07 ET  INFO     Entry filled: short OMC x204 @ 94.37 -> stop 94.61
+2026-12-09 13:48:11 ET  INFO     Breakout: sell MRSH x89 at market (level 214.49, last 214.47, rank 11, rvol 5.0)
+2026-12-09 13:48:14 ET  INFO     Entry filled: short MRSH x89 @ 214.41 -> stop 214.86
+2026-12-09 14:00:10 ET  INFO     Breakeven: short MRSH reached 213.96 (+1R); stop moved to 214.41
+2026-12-09 14:21:43 ET  INFO     Breakout: sell INVH x716 at market (level 26.93, last 26.93, rank 13, rvol 4.7)
+2026-12-09 14:21:46 ET  WARNING  Management pass failed: {"code":40310000,"existing_order_id":"800ec8d6-4110-454a-bfab-d32933f0fdb3","message":"potential wash trade detected. use complex orders","reject_reason":"opposite side market/stop order exists"}
+2026-12-09 14:21:49 ET  INFO     Entry filled: short INVH x716 @ 26.93 -> stop 26.98
+2026-12-09 15:00:24 ET  INFO     ---- Day trader 2026-12-09 phase close (dry_run=False); entries until 15:30, flat at 15:55 ----
+2026-12-09 15:55:20 ET  ERROR    Day trader failed: {"available":"0","code":40310000,"existing_qty":"89","held_for_orders":"89","message":"insufficient qty available for order (requested: 89, available: 0)","related_orders":["f066a67d-1f1a-423d-98a3-9702e1953457"],"symbol":"MRSH"}
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/alpaca/common/rest.py", line 201, in _one_request
+    response.raise_for_status()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://paper-api.alpaca.markets/v2/orders
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/aapl-trading-bot/aapl-trading-bot/sip_bot.py", line 650, in main
+    run(a.phase, a.dry_run or config.SIP_DRY_RUN, a.day, a.minutes)
+  File "/home/runner/work/aapl-trading-bot/aapl-trading-bot/sip_bot.py", line 632, in run
+    flatten(broker, day, since, plan, t)
+  File "/home/runner/work/aapl-trading-bot/aapl-trading-bot/sip_bot.py", line 493, in flatten
+    broker.market_order(sym, int(abs(q)), side, pre + "x-" + sym)
+  File "/home/runner/work/aapl-trading-bot/aapl-trading-bot/sip_bot.py", line 173, in market_order
+    return self.c.submit_order(MarketOrderRequest(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/alpaca/trading/client.py", line 100, in submit_order
+    response = self.post("/orders", data)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/alpaca/common/rest.py", line 243, in post
+    return self._request("POST", path, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/alpaca/common/rest.py", line 131, in _request
+    return self._one_request(method, url, opts, retry)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/alpaca/common/rest.py", line 210, in _one_request
+    raise APIError(error, http_error)
+alpaca.common.exceptions.APIError: {"available":"0","code":40310000,"existing_qty":"89","held_for_orders":"89","message":"insufficient qty available for order (requested: 89, available: 0)","related_orders":["f066a67d-1f1a-423d-98a3-9702e1953457"],"symbol":"MRSH"}
