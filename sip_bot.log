@@ -9638,3 +9638,35 @@ alpaca.common.exceptions.APIError: {"available":"0","code":40310000,"existing_qt
 2026-12-11 15:55:11 ET  INFO     Flatten: sell CFG x1
 2026-12-11 15:55:11 ET  INFO     Flatten: buy MAS x6
 2026-12-11 15:55:27 ET  INFO     End of day: STILL OPEN: {'CFG': {'qty': 1.0, 'market_value': 54.83, 'avg_entry_price': 55.579244}, 'MAS': {'qty': -6.0, 'market_value': -500.16, 'avg_entry_price': 83.29937}}
+2026-12-14 09:12:25 ET  INFO     ---- Day trader 2026-12-14 phase day (dry_run=False); entries until 15:30, flat at 15:55 ----
+2026-12-14 09:14:13 ET  INFO     Prepared 502 stocks before the open
+2026-12-14 09:35:07 ET  INFO     Stocks in play for 2026-12-14: BA(s,21.07x), BMY(s,19.31x), SBUX(s,8.87x), EIX(s,7.91x), AFL(l,6.42x), CME(s,6.08x), HLT(s,5.73x), GM(s,5.69x), GE(l,4.92x), CIEN(l,4.5x), CARR(s,4.47x), ABBV(s,4.11x), ISRG(s,4.03x), FCX(l,4.02x), TWLO(l,3.61x), JNJ(s,3.58x), MDLZ(s,3.56x), CF(s,3.54x), CMI(l,3.51x), ACN(s,3.5x)
+2026-12-14 09:35:09 ET  INFO     Breakout: buy GE x57 at market (level 341.00, last 341.00, rank 9, rvol 4.9)
+2026-12-14 09:35:10 ET  INFO     Breakout: buy CMI x45 at market (level 428.85, last 428.85, rank 19, rvol 3.5)
+2026-12-14 09:35:26 ET  INFO     Breakout with no room: long AFL @ 113.73 (limit full)
+2026-12-14 09:35:34 ET  INFO     Breakout with no room: short CARR @ 50.20 (limit full)
+2026-12-14 09:35:45 ET  INFO     Breakout with no room: short BMY @ 53.92 (limit full)
+2026-12-14 09:36:42 ET  INFO     Breakout with no room: short ABBV @ 289.51 (limit full)
+2026-12-14 09:36:48 ET  INFO     Entry filled: long CMI x45 @ 430.98 -> stop 429.40
+2026-12-14 09:36:48 ET  INFO     Breakout with no room: long CIEN @ 257.31 (limit full)
+2026-12-14 09:37:02 ET  INFO     Breakout with no room: short JNJ @ 254.55 (limit full)
+2026-12-14 09:37:05 ET  INFO     Breakout with no room: short SBUX @ 103.16 (limit full)
+2026-12-14 09:37:16 ET  INFO     Entry filled: long GE x57 @ 344.13 -> stop 343.17
+2026-12-14 09:37:53 ET  INFO     Breakout with no room: long TWLO @ 172.30 (limit full)
+2026-12-14 09:38:36 ET  INFO     Breakout with no room: short GM @ 83.61 (limit full)
+2026-12-14 09:38:36 ET  INFO     Breakout with no room: short MDLZ @ 63.13 (limit full)
+2026-12-14 09:39:44 ET  INFO     Breakout: sell CME x62 at market (level 314.40, last 314.23, rank 6, rvol 6.1)
+2026-12-14 09:40:00 ET  WARNING  Management pass failed: {"code":40310000,"existing_order_id":"4a64e65b-72d9-49b0-a436-3507c32f7139","message":"potential wash trade detected. use complex orders","reject_reason":"opposite side market/stop order exists"}
+2026-12-14 09:40:05 ET  WARNING  Management pass failed: {"code":40310000,"existing_order_id":"4a64e65b-72d9-49b0-a436-3507c32f7139","message":"potential wash trade detected. use complex orders","reject_reason":"opposite side market/stop order exists"}
+2026-12-14 09:40:09 ET  INFO     Entry filled: short CME x61 @ 314.24 -> stop 314.78
+2026-12-14 09:45:07 ET  INFO     Breakout: buy FCX x391 at market (level 50.10, last 50.14, rank 14, rvol 4.0)
+2026-12-14 09:45:16 ET  WARNING  Management pass failed: {"code":40310000,"existing_order_id":"2c07a7b1-1c93-4ac9-a805-36e693677ac7","message":"potential wash trade detected. use complex orders","reject_reason":"opposite side market/stop order exists"}
+2026-12-14 09:45:21 ET  INFO     Entry filled: long FCX x391 @ 50.18 -> stop 49.95
+2026-12-14 09:45:34 ET  INFO     Breakeven: short CME reached 313.70 (+1R); stop moved to 314.24
+2026-12-14 10:29:47 ET  INFO     Breakout: sell HLT x53 at market (level 365.12, last 364.77, rank 7, rvol 5.7)
+2026-12-14 10:29:50 ET  INFO     Entry filled: short HLT x53 @ 364.81 -> stop 365.50
+2026-12-14 11:49:42 ET  INFO     Breakout: sell ACN x83 at market (level 234.66, last 234.41, rank 20, rvol 3.5)
+2026-12-14 11:49:46 ET  INFO     Entry filled: short ACN x83 @ 234.28 -> stop 235.37
+2026-12-14 15:00:29 ET  INFO     ---- Day trader 2026-12-14 phase close (dry_run=False); entries until 15:30, flat at 15:55 ----
+2026-12-14 15:55:06 ET  INFO     Flatten: buy CME x1
+2026-12-14 15:55:22 ET  INFO     End of day: all day-trade positions closed
