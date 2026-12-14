@@ -11834,3 +11834,20 @@ alpaca.common.exceptions.APIError: {"code":42210000,"market_price":"84.16","mess
 2026-12-11 15:55:19 ET  INFO     Flatten: sell CFG x1.437
 2026-12-11 15:55:34 ET  INFO     End of day: STILL OPEN: {'CFG': {'qty': 1.437, 'market_value': 78.797895, 'avg_entry_price': 55.574181}}
 2026-12-11 15:55:34 ET  INFO     Account at the close: $950.06 (started the day at $959.72)
+2026-12-14 09:12:21 ET  INFO     ---- Day trader 2026-12-14 phase day (dry_run=False); entries until 15:30, flat at 15:55 ----
+2026-12-14 09:13:40 ET  INFO     Prepared 503 stocks before the open
+2026-12-14 09:35:05 ET  INFO     Stocks in play for 2026-12-14: BA(s,21.07x), BMY(s,19.31x), SBUX(s,8.87x), EIX(s,7.91x), AFL(l,6.42x), CME(s,6.08x), HLT(s,5.73x), GM(s,5.69x), GE(l,4.92x), CIEN(l,4.5x), CARR(s,4.47x), ABBV(s,4.11x), ISRG(s,4.03x), FCX(l,4.02x), TWLO(l,3.61x), JNJ(s,3.58x), MDLZ(s,3.56x), CF(s,3.54x), CMI(l,3.51x), ACN(s,3.5x)
+2026-12-14 09:35:07 ET  INFO     Breakout: buy GE x0.555 at market (level 341.00, last 341.00, rank 9, rvol 4.9)
+2026-12-14 09:35:07 ET  INFO     Breakout: buy CMI x0.4413 at market (level 428.85, last 428.85, rank 19, rvol 3.5)
+2026-12-14 09:35:13 ET  INFO     Entry filled: long GE x0.555 @ 341.83 -> stop 340.86
+2026-12-14 09:35:13 ET  INFO     Entry filled: long CMI x0.4413 @ 429.72 -> stop 428.14
+2026-12-14 09:35:28 ET  INFO     Breakout with no room: long AFL @ 113.73 (limit full)
+2026-12-14 09:36:23 ET  INFO     Breakeven: long GE reached 342.79 (+1R); stop moved to 341.83
+2026-12-14 09:36:48 ET  INFO     Breakout with no room: long CIEN @ 257.31 (limit full)
+2026-12-14 09:37:51 ET  INFO     Breakout with no room: long TWLO @ 172.35 (limit full)
+2026-12-14 09:45:09 ET  INFO     Breakout: buy FCX x3.7645 at market (level 50.10, last 50.14, rank 14, rvol 4.0)
+2026-12-14 09:45:18 ET  INFO     Entry filled: long FCX x3.7645 @ 50.18 -> stop 49.95
+2026-12-14 09:45:40 ET  INFO     Breakeven: long CMI reached 431.30 (+1R); stop moved to 429.72
+2026-12-14 15:00:21 ET  INFO     ---- Day trader 2026-12-14 phase close (dry_run=False); entries until 15:30, flat at 15:55 ----
+2026-12-14 15:55:31 ET  INFO     End of day: all day-trade positions closed
+2026-12-14 15:55:31 ET  INFO     Account at the close: $941.60 (started the day at $946.34)
