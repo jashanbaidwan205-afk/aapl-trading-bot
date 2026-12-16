@@ -12252,3 +12252,36 @@ alpaca.common.exceptions.APIError: {"code":42210000,"market_price":"84.16","mess
 2026-12-15 15:55:16 ET  INFO     Flatten: sell LYB x2.9706
 2026-12-15 15:55:31 ET  INFO     End of day: STILL OPEN: {'LYB': {'qty': 2.9706, 'market_value': 138.222018, 'avg_entry_price': 47.27}}
 2026-12-15 15:55:31 ET  INFO     Account at the close: $932.22 (started the day at $938.41)
+2026-12-16 09:10:51 ET  INFO     ---- Day trader 2026-12-16 phase day (dry_run=False); entries until 15:30, flat at 15:55 ----
+2026-12-16 09:12:24 ET  INFO     Prepared 503 stocks before the open
+2026-12-16 09:35:06 ET  INFO     Stocks in play for 2026-12-16: MAR(s,15.54x), AMCR(l,13.14x), TFC(s,12.84x), CI(s,10.11x), AOS(s,8.53x), OTIS(l,8.19x), BKNG(l,7.65x), VTRS(s,7.25x), MGM(l,6.77x), TRMB(l,6.65x), APO(s,6.44x), FLEX(l,6.42x), BX(l,6.34x), APTV(l,6.31x), FE(l,5.56x), JBL(s,5.16x), ELV(s,5.15x), HWM(l,5.14x), ITW(l,5.05x), MS(l,5.01x)
+2026-12-16 09:35:10 ET  INFO     Breakout: buy FE x4.2317 at market (level 43.88, last 43.89, rank 15, rvol 5.6)
+2026-12-16 09:35:30 ET  INFO     Entry filled: long FE x4.2317 @ 43.89 -> stop 43.82
+2026-12-16 09:35:53 ET  INFO     Breakout: buy MGM x5.6811 at market (level 32.70, last 32.70, rank 9, rvol 6.8)
+2026-12-16 09:35:53 ET  INFO     Breakout with no room: long TRMB @ 54.30 (limit full)
+2026-12-16 09:36:15 ET  WARNING  Management pass failed: {"code":40310000,"existing_order_id":"d3b760c5-1b1c-4a80-b508-fef3d1361c43","message":"potential wash trade detected. use complex orders","reject_reason":"opposite side market/stop order exists"}
+2026-12-16 09:36:19 ET  WARNING  Management pass failed: {"code":40310000,"existing_order_id":"d3b760c5-1b1c-4a80-b508-fef3d1361c43","message":"potential wash trade detected. use complex orders","reject_reason":"opposite side market/stop order exists"}
+2026-12-16 09:36:22 ET  WARNING  Management pass failed: {"code":40310000,"existing_order_id":"d3b760c5-1b1c-4a80-b508-fef3d1361c43","message":"potential wash trade detected. use complex orders","reject_reason":"opposite side market/stop order exists"}
+2026-12-16 09:36:26 ET  WARNING  Management pass failed: {"code":40310000,"existing_order_id":"d3b760c5-1b1c-4a80-b508-fef3d1361c43","message":"potential wash trade detected. use complex orders","reject_reason":"opposite side market/stop order exists"}
+2026-12-16 09:36:29 ET  WARNING  Management pass failed: {"code":40310000,"existing_order_id":"d3b760c5-1b1c-4a80-b508-fef3d1361c43","message":"potential wash trade detected. use complex orders","reject_reason":"opposite side market/stop order exists"}
+2026-12-16 09:36:32 ET  WARNING  Management pass failed: {"code":40310000,"existing_order_id":"d3b760c5-1b1c-4a80-b508-fef3d1361c43","message":"potential wash trade detected. use complex orders","reject_reason":"opposite side market/stop order exists"}
+2026-12-16 09:36:36 ET  WARNING  Management pass failed: {"code":40310000,"existing_order_id":"d3b760c5-1b1c-4a80-b508-fef3d1361c43","message":"potential wash trade detected. use complex orders","reject_reason":"opposite side market/stop order exists"}
+2026-12-16 09:36:39 ET  INFO     Entry filled: long MGM x4 @ 32.81 -> stop 32.73
+2026-12-16 09:37:20 ET  INFO     Breakeven: long MGM reached 32.91 (+1R); stop moved to 32.82
+2026-12-16 09:40:42 ET  INFO     Breakout with no room: long HWM @ 237.70 (limit full)
+2026-12-16 09:45:18 ET  INFO     Breakout: buy BKNG x1.2628 at market (level 146.74, last 147.17, rank 7, rvol 7.7)
+2026-12-16 09:45:23 ET  INFO     Entry filled: long BKNG x1.2628 @ 147.23 -> stop 146.67
+2026-12-16 10:30:14 ET  INFO     Breakout: buy AMCR x4.6367 at market (level 40.18, last 40.19, rank 2, rvol 13.1)
+2026-12-16 10:30:18 ET  INFO     Entry filled: long AMCR x2 @ 40.20 -> stop 40.09
+2026-12-16 10:38:01 ET  INFO     Breakout: buy ITW x0.702 at market (level 265.43, last 265.34, rank 19, rvol 5.0)
+2026-12-16 10:38:05 ET  INFO     Entry filled: long ITW x0.702 @ 265.53 -> stop 264.94
+2026-12-16 11:21:47 ET  INFO     Breakout with no room: long APTV @ 34.37 (limit full)
+2026-12-16 11:45:48 ET  INFO     Breakeven: long ITW reached 266.12 (+1R); stop moved to 265.53
+2026-12-16 13:47:51 ET  INFO     Breakout with no room: long MS @ 160.49 (limit full)
+2026-12-16 15:00:30 ET  INFO     ---- Day trader 2026-12-16 phase close (dry_run=False); entries until 15:30, flat at 15:55 ----
+2026-12-16 15:17:03 ET  INFO     Breakout with no room: long OTIS @ 68.61 (limit full)
+2026-12-16 15:55:20 ET  INFO     Flatten: sell AMCR x2.6367
+2026-12-16 15:55:20 ET  INFO     Flatten: sell ITW x0.702
+2026-12-16 15:55:20 ET  INFO     Flatten: sell MGM x1.6811
+2026-12-16 15:55:35 ET  INFO     End of day: STILL OPEN: {'AMCR': {'qty': 2.6367, 'market_value': 105.850322, 'avg_entry_price': 40.205686}, 'MGM': {'qty': 1.6811, 'market_value': 54.627345, 'avg_entry_price': 32.820637}}
+2026-12-16 15:55:35 ET  INFO     Account at the close: $932.54 (started the day at $928.74)
