@@ -145,6 +145,24 @@ class Broker:
                         "stop_price": float(o.stop_price) if o.stop_price else None})
         return out + self.fake
 
+    def order_history(self, since: datetime) -> list[dict]:
+        """Every filled (or partly filled) order in the account since then, oldest fill first."""
+        from alpaca.trading.enums import QueryOrderStatus
+        from alpaca.trading.requests import GetOrdersRequest
+        seen, after = {}, since
+        while True:
+            rows = self.c.get_orders(GetOrdersRequest(status=QueryOrderStatus.ALL, after=after, limit=500,
+                                                      direction="asc"))
+            new = [o for o in rows if str(o.id) not in seen]
+            seen.update({str(o.id): o for o in new})
+            if len(rows) < 500 or not new:
+                break
+            after = rows[-1].submitted_at - timedelta(milliseconds=1)  # overlap, so ties are not missed
+        filled = [o for o in seen.values() if float(o.filled_qty or 0) > 0]
+        filled.sort(key=lambda o: o.filled_at or o.submitted_at)
+        return [{"cid": o.client_order_id or "", "symbol": o.symbol, "filled_qty": float(o.filled_qty),
+                 "side": str(o.side.value if hasattr(o.side, "value") else o.side).lower()} for o in filled]
+
     def asset(self, symbol: str) -> dict:
         a = self.c.get_asset(symbol)
         return {"tradable": bool(a.tradable), "shortable": bool(a.shortable),
@@ -517,24 +535,86 @@ def cancel_entries(broker, day, since, plan, t):
             log.info("Cancelled unfilled entry for %s", o["symbol"])
 
 
-def flatten(broker, day, since, plan, t):
-    """Cancel all of today's day-trade orders, then close the positions they opened."""
-    pre = prefix(day)
-    orders = [o for o in broker.orders_today(since) if o["cid"].startswith(pre)]
-    for o in orders:
-        if o["status"] in OPEN_STATUSES:
-            broker.cancel(o["id"])
-    time.sleep(0 if broker.__class__.__name__ != "Broker" else 3)
-    positions = broker.positions()
-    for sym in sorted({o["symbol"] for o in orders if "-e-" in o["cid"] and o["filled_qty"] > 0}):
-        q = positions.get(sym, {}).get("qty", 0.0)
-        if q == 0:
+WORKING_STATUSES = OPEN_STATUSES | {"pending_cancel"}   # the broker may still be reserving shares for these
+LEFTOVER_LOOKBACK_DAYS = 365
+FLATTEN_ROUND_SECONDS = 3
+
+
+def day_trade_qty(history: list[dict]) -> dict:
+    """Signed shares per symbol still open from this bot's own orders, on any day.
+    Whenever the whole account is flat in a symbol the count restarts, so a position that was closed
+    by hand is never mistaken for a leftover when another bot buys the same stock later."""
+    total, own = {}, {}
+    for o in history:
+        s, q = o["symbol"], o["filled_qty"] if o["side"] == "buy" else -o["filled_qty"]
+        total[s] = total.get(s, 0.0) + q
+        if o["cid"].startswith("sml-"):
+            own[s] = own.get(s, 0.0) + q
+        if abs(total[s]) < 1e-6:
+            own[s] = 0.0
+    return {s: q for s, q in own.items() if abs(q) >= 1e-6}
+
+
+def to_close(history: list[dict], positions: dict) -> dict:
+    """Signed shares to close per symbol, to the exact fraction: never more than is held, and never the
+    other way round."""
+    out = {}
+    for s, own in day_trade_qty(history).items():
+        held = positions.get(s, {}).get("qty", 0.0)
+        if own * held <= 0:
             continue
-        side = "sell" if q > 0 else "buy"
-        qty = abs(q) if abs(q) != int(abs(q)) else int(abs(q))
-        broker.market_order(sym, qty, side, pre + "x-" + sym)
-        plan["events"].append({"time": hm(t), "symbol": sym, "event": "closed at end of day", "qty": qty})
-        log.info("Flatten: %s %s x%s", side, sym, fmt_qty(qty))
+        q = abs(held) if abs(own) > abs(held) - 1e-6 else round(abs(own), 9)   # whole position: its exact size
+        q = int(q) if q == int(q) else q
+        out[s] = q if held > 0 else -q
+    return out
+
+
+def flatten(broker, day, since, plan, t, deadline=None) -> dict:
+    """Cancel this bot's orders and close every position it opened, today's and leftovers from earlier
+    days. Shares stay reserved until the broker confirms a cancel, so a symbol is only closed once its
+    other orders are done, and anything rejected is tried again until the deadline. One symbol failing
+    never stops the others. Returns what is still open (signed shares per symbol)."""
+    pre = prefix(day)
+    history_from = since - timedelta(days=LEFTOVER_LOOKBACK_DAYS)
+    deadline = deadline or now_ny() + timedelta(minutes=3)
+    left = None
+    while True:
+        try:
+            orders = [o for o in broker.orders_today(since) if o["cid"].startswith("sml-")]
+            busy = set()
+            for o in orders:
+                if o["status"] not in WORKING_STATUSES:
+                    continue
+                busy.add(o["symbol"])
+                if "-x-" not in o["cid"] and o["status"] != "pending_cancel":
+                    try:
+                        broker.cancel(o["id"])
+                    except Exception as exc:  # noqa: BLE001  (e.g. it filled a moment ago)
+                        log.warning("Could not cancel %s: %s", o["cid"], exc)
+            left = to_close(broker.order_history(history_from), broker.positions())
+            if not left and not busy:
+                return {}
+            for sym, q in sorted(left.items()):
+                if sym in busy and not getattr(broker, "dry", False):
+                    continue
+                # The number only goes up once the last close order shows as finished, so the broker
+                # refuses a repeat of one that is still on its way.
+                n = sum(1 for o in orders if o["symbol"] == sym and o["cid"].startswith(pre + "x-"))
+                side = "sell" if q > 0 else "buy"
+                try:
+                    broker.market_order(sym, abs(q), side, f"{pre}x-{sym}" + (f"-{n + 1}" if n else ""))
+                except Exception as exc:  # noqa: BLE001
+                    log.warning("Close of %s rejected, will try again: %s", sym, exc)
+                    continue
+                plan["events"].append({"time": hm(t), "symbol": sym, "event": "closed at end of day", "qty": abs(q)})
+                log.info("Flatten: %s %s x%s", side, sym, fmt_qty(abs(q)))
+            if getattr(broker, "dry", False):
+                return {}   # nothing really changes in a dry run, so one pass is all there is to show
+        except Exception as exc:  # noqa: BLE001  (network trouble: keep trying)
+            log.warning("Flatten pass failed, will try again: %s", exc)
+        if now_ny() >= deadline:
+            return left if left is not None else {"unknown": 0}
+        time.sleep(FLATTEN_ROUND_SECONDS)
 
 
 # ---------------------------------------------------------------------------
@@ -676,11 +756,10 @@ def run(phase: str, dry_run: bool, past_day: str | None = None, test_minutes: in
         for p in plan["picks"]:
             if not p.get("state"):
                 p["state"] = "no breakout"
-        flatten(broker, day, since, plan, t)
-        time.sleep(15)
-        left = {s: p for s, p in broker.positions().items()
-                if s in {o["symbol"] for o in broker.orders_today(since) if o["cid"].startswith(prefix(day) + "e-")}}
-        log.info("End of day: %s", "all day-trade positions closed" if not left else f"STILL OPEN: {left}")
+        # keep trying until just before the market closes
+        left = flatten(broker, day, since, plan, t, deadline=close_t - timedelta(seconds=30))
+        if not left:
+            log.info("End of day: all day-trade positions closed")
         try:
             hp = BASE / C.HISTORY_FILE
             history = json.loads(hp.read_text()) if hp.exists() else []
@@ -689,6 +768,9 @@ def run(phase: str, dry_run: bool, past_day: str | None = None, test_minutes: in
             log.info("Account at the close: $%.2f (started the day at $%.2f)", eq_end, plan.get("equity_at_start") or 0)
         except Exception as exc:  # noqa: BLE001
             log.warning("Could not save the day's history: %s", exc)
+        if left:
+            save_plan(plan)
+            raise RuntimeError(f"day-trade positions STILL OPEN at the close, without stops: {left}")
     save_plan(plan)
 
 
