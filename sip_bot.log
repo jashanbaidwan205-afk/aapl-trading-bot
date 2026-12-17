@@ -10198,3 +10198,71 @@ Traceback (most recent call last):
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/alpaca/common/rest.py", line 210, in _one_request
     raise APIError(error, http_error)
 alpaca.common.exceptions.APIError: {"available":"0","code":40310000,"existing_qty":"73","held_for_orders":"73","message":"insufficient qty available for order (requested: 73, available: 0)","related_orders":["e87c2454-dee4-455e-add4-c085bc689eca"],"symbol":"ITW"}
+2026-12-17 09:11:18 ET  INFO     ---- Day trader 2026-12-17 phase day (dry_run=False); entries until 15:30, flat at 15:55 ----
+2026-12-17 09:13:00 ET  INFO     Prepared 503 stocks before the open
+2026-12-17 09:35:06 ET  INFO     Stocks in play for 2026-12-17: UNP(l,65.38x), LEN(l,14.31x), VLTO(l,8.78x), ACN(s,7.46x), CMS(l,6.97x), JBL(l,6.91x), VRT(l,6.36x), NUE(s,5.77x), SHW(l,5.13x), ILMN(s,5.09x), EXE(l,4.79x), MRNA(s,4.49x), PLD(l,4.03x), SW(l,3.91x), LOW(l,3.84x), CLX(l,3.76x), STT(s,3.51x), CB(l,3.44x), STZ(l,3.42x), CFG(l,3.29x)
+2026-12-17 09:35:10 ET  INFO     Breakout: buy UNP x69 at market (level 276.66, last 276.66, rank 1, rvol 65.4)
+2026-12-17 09:35:10 ET  INFO     Breakout: buy VLTO x168 at market (level 113.83, last 113.83, rank 3, rvol 8.8)
+2026-12-17 09:35:10 ET  INFO     Breakout with no room: short ILMN @ 231.47 (limit full)
+2026-12-17 09:35:10 ET  INFO     Breakout with no room: long EXE @ 80.81 (limit full)
+2026-12-17 09:35:10 ET  INFO     Breakout with no room: long STZ @ 137.00 (limit full)
+2026-12-17 09:35:14 ET  INFO     Breakout with no room: long SW @ 37.82 (limit full)
+2026-12-17 09:35:18 ET  INFO     Breakout with no room: long CLX @ 109.53 (limit full)
+2026-12-17 09:35:18 ET  INFO     Breakout with no room: short STT @ 151.76 (limit full)
+2026-12-17 09:35:22 ET  INFO     Entry filled: long UNP x31 @ 276.35 -> stop 275.78
+2026-12-17 09:35:23 ET  WARNING  Stop for UNP x31 @ 275.78 rejected (1 so far): {"code":40310000,"existing_order_id":"62534a23-577c-400d-8b34-2c9566a96425","message":"potential wash trade detected. use complex orders","reject_reason":"opposite side market/stop order exists"}
+2026-12-17 09:35:27 ET  INFO     Entry filled: long VLTO x130 @ 114.52 -> stop 114.29
+2026-12-17 09:35:27 ET  WARNING  Stop for VLTO x130 @ 114.29 rejected (1 so far): {"code":40310000,"existing_order_id":"330adbe1-eb01-4bce-97f8-d3f92d91e1de","message":"potential wash trade detected. use complex orders","reject_reason":"opposite side market/stop order exists"}
+2026-12-17 09:35:27 ET  INFO     VLTO is past its stop: cancelled the unfilled rest of the entry
+2026-12-17 09:35:31 ET  INFO     Entry filled: long VLTO x168 @ 114.52 -> stop 114.29
+2026-12-17 09:35:32 ET  INFO     Stopped out: VLTO x168 at market (price already past the stop 114.29)
+2026-12-17 09:35:32 ET  INFO     Breakout: buy JBL x64 at market (level 296.65, last 296.83, rank 6, rvol 6.9)
+2026-12-17 09:35:36 ET  INFO     Entry filled: long UNP x69 @ 276.35 -> stop 275.78
+2026-12-17 09:35:36 ET  INFO     Stopped out: UNP x69 at market (price already past the stop 275.78)
+2026-12-17 09:35:57 ET  INFO     Entry filled: long JBL x55 @ 297.27 -> stop 295.97
+2026-12-17 09:35:57 ET  WARNING  Stop for JBL x55 @ 295.97 rejected (1 so far): {"code":40310000,"existing_order_id":"7b6f347f-56e1-447d-81b0-cf08db98da14","message":"potential wash trade detected. use complex orders","reject_reason":"opposite side market/stop order exists"}
+2026-12-17 09:36:01 ET  INFO     Entry filled: long JBL x61 @ 297.19 -> stop 295.90
+2026-12-17 09:36:02 ET  WARNING  Could not protect JBL, will try again: {"code":42210000,"message":"order is already in \"filled\" state"}
+2026-12-17 09:36:06 ET  INFO     Entry filled: long JBL x64 @ 297.13 -> stop 295.84
+2026-12-17 09:36:06 ET  INFO     Stopped out: JBL x64 at market (price already past the stop 295.84)
+2026-12-17 09:37:16 ET  INFO     Breakout: sell MRNA x78 at market (level 246.77, last 246.00, rank 12, rvol 4.5)
+2026-12-17 09:37:45 ET  INFO     Entry filled: short MRNA x78 @ 245.01 -> stop 246.63
+2026-12-17 09:38:02 ET  WARNING  Could not move MRNA's stop to breakeven: {"code":42210000,"message":"cannot replace order in pending_new status"}
+2026-12-17 09:38:06 ET  WARNING  Could not move MRNA's stop to breakeven: {"code":42210000,"message":"cannot replace order in pending_new status"}
+2026-12-17 09:38:09 ET  WARNING  Could not move MRNA's stop to breakeven: {"code":42210000,"message":"cannot replace order in pending_new status"}
+2026-12-17 09:38:13 ET  WARNING  Could not move MRNA's stop to breakeven: {"code":42210000,"market_price":"245.74","message":"stop price must be greater than current price","stop_price":"245.01"}
+2026-12-17 09:38:43 ET  INFO     Breakout: buy PLD x151 at market (level 126.39, last 126.48, rank 13, rvol 4.0)
+2026-12-17 09:38:59 ET  INFO     Entry filled: long PLD x151 @ 126.59 -> stop 126.37
+2026-12-17 09:39:46 ET  INFO     Breakout: sell ACN x89 at market (level 215.96, last 215.53, rank 4, rvol 7.5)
+2026-12-17 09:39:50 ET  INFO     Entry filled: short ACN x89 @ 215.17 -> stop 216.28
+2026-12-17 09:40:41 ET  INFO     Breakout with no room: long CFG @ 54.15 (limit full)
+2026-12-17 09:41:22 ET  INFO     Breakout: buy CB x54 at market (level 348.63, last 349.37, rank 18, rvol 3.4)
+2026-12-17 09:41:26 ET  INFO     Entry filled: long CB x47 @ 349.70 -> stop 349.10
+2026-12-17 09:41:26 ET  WARNING  Stop for CB x47 @ 349.10 rejected (1 so far): {"code":40310000,"existing_order_id":"73dceb8e-bbeb-489f-8dae-aec93f2888c5","message":"potential wash trade detected. use complex orders","reject_reason":"opposite side market/stop order exists"}
+2026-12-17 09:41:29 ET  INFO     Entry filled: long CB x54 @ 349.70 -> stop 349.10
+2026-12-17 09:54:07 ET  INFO     Breakout: buy CMS x279 at market (level 68.41, last 68.42, rank 5, rvol 7.0)
+2026-12-17 09:54:10 ET  INFO     Entry filled: long CMS x279 @ 68.43 -> stop 68.32
+2026-12-17 09:56:43 ET  INFO     Breakout: buy VRT x98 at market (level 193.91, last 194.14, rank 7, rvol 6.4)
+2026-12-17 09:56:46 ET  INFO     Entry filled: long VRT x98 @ 194.29 -> stop 193.13
+2026-12-17 09:58:17 ET  INFO     Breakeven: long CMS reached 68.54 (+1R); stop moved to 68.43
+2026-12-17 10:03:45 ET  INFO     Breakout: buy LEN x283 at market (level 67.15, last 67.27, rank 2, rvol 14.3)
+2026-12-17 10:03:49 ET  INFO     Entry filled: long LEN x283 @ 67.22 -> stop 66.93
+2026-12-17 12:04:55 ET  INFO     Breakout: buy SHW x56 at market (level 333.53, last 333.56, rank 9, rvol 5.1)
+2026-12-17 12:04:58 ET  INFO     Entry filled: long SHW x56 @ 333.61 -> stop 332.72
+2026-12-17 12:58:13 ET  INFO     Breakeven: long SHW reached 334.50 (+1R); stop moved to 333.61
+2026-12-17 13:12:23 ET  INFO     Breakout: buy LOW x88 at market (level 215.01, last 215.08, rank 15, rvol 3.8)
+2026-12-17 13:12:26 ET  INFO     Entry filled: long LOW x88 @ 215.17 -> stop 214.63
+2026-12-17 15:00:25 ET  INFO     ---- Day trader 2026-12-17 phase close (dry_run=False); entries until 15:30, flat at 15:55 ----
+2026-12-17 15:55:11 ET  INFO     Flatten: sell DASH x120
+2026-12-17 15:55:11 ET  INFO     Flatten: buy FTNT x110
+2026-12-17 15:55:11 ET  INFO     Flatten: sell GILD x112
+2026-12-17 15:55:12 ET  INFO     Flatten: sell ITW x73
+2026-12-17 15:55:12 ET  INFO     Flatten: buy KEY x1110
+2026-12-17 15:55:12 ET  INFO     Flatten: buy L x25
+2026-12-17 15:55:13 ET  INFO     Flatten: buy MRSH x89
+2026-12-17 15:55:13 ET  INFO     Flatten: sell MS x120
+2026-12-17 15:55:13 ET  INFO     Flatten: buy PFG x184
+2026-12-17 15:55:13 ET  INFO     Flatten: buy TEL x89
+2026-12-17 15:55:14 ET  INFO     Flatten: sell TFC x2
+2026-12-17 15:55:32 ET  INFO     Flatten: sell SHW x56
+2026-12-17 15:56:10 ET  INFO     End of day: all day-trade positions closed
