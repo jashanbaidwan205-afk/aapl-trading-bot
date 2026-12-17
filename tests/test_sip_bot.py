@@ -20,6 +20,7 @@ class FakeBroker:
     def __init__(self, equity=100_000.0, shortable=True):
         self.equity = equity
         self.orders = []
+        self.past = []      # filled orders from earlier days
         self.pos = {}
         self.shortable = shortable
 
@@ -31,6 +32,9 @@ class FakeBroker:
 
     def orders_today(self, since):
         return [dict(o) for o in self.orders]
+
+    def order_history(self, since):
+        return [dict(o) for o in self.past + self.orders if o["filled_qty"] > 0]
 
     def asset(self, symbol):
         return {"tradable": True, "shortable": self.shortable, "easy_to_borrow": self.shortable}
@@ -211,6 +215,113 @@ class EntryTests(EntryBase):
         self.assertEqual((closes["AAA"]["side"], closes["BBB"]["side"]), ("sell", "buy"))
         self.assertIn("XOM", self.b.pos)
         self.assertTrue(all(o["status"] != "new" for o in self.b.orders if o["type"] == "stop"))
+
+
+class SlowBroker(FakeBroker):
+    """Like Alpaca: a cancel takes a few checks to confirm, and shares stay reserved until it does."""
+
+    def __init__(self, checks=3):
+        super().__init__()
+        self.checks, self.waiting, self.rejected, self.broken = checks, {}, [], set()
+
+    def cancel(self, oid):
+        o = next(o for o in self.orders if o["id"] == oid)
+        o["status"] = "pending_cancel"
+        self.waiting[oid] = self.checks
+
+    def orders_today(self, since):
+        for oid in list(self.waiting):
+            self.waiting[oid] -= 1
+            if self.waiting[oid] < 0:
+                next(o for o in self.orders if o["id"] == oid)["status"] = "canceled"
+                del self.waiting[oid]
+        return super().orders_today(since)
+
+    def market_order(self, symbol, qty, side, cid):
+        reserved = any(o["symbol"] == symbol and o["status"] in sip_bot.WORKING_STATUSES for o in self.orders)
+        if "-x-" in cid and (reserved or symbol in self.broken):
+            self.rejected.append(symbol)
+            raise RuntimeError("insufficient qty available for order")
+        super().market_order(symbol, qty, side, cid)
+
+
+def past(symbol, side, qty, cid="sip-20261110-e-"):
+    return {"cid": cid + symbol, "symbol": symbol, "side": side, "filled_qty": float(qty)}
+
+
+def held(qty):
+    return {"qty": float(qty), "market_value": qty * 10.0, "avg_entry_price": 10.0}
+
+
+class FlattenTests(unittest.TestCase):
+    def setUp(self):
+        self.b, self.plan = SlowBroker(), {"events": []}
+        self._wait, sip_bot.FLATTEN_ROUND_SECONDS = sip_bot.FLATTEN_ROUND_SECONDS, 0
+
+    def tearDown(self):
+        sip_bot.FLATTEN_ROUND_SECONDS = self._wait
+
+    def open_today(self, sym, side="buy", qty=73):
+        cid = PRE + "e-" + sym
+        self.b.market_order(sym, qty, side, cid)
+        self.b.fill(cid, 10.0)
+        self.b.stop_order(sym, qty, "sell" if side == "buy" else "buy", 9.0, PRE + "s-" + sym)
+
+    def flatten(self, seconds=5):
+        return sip_bot.flatten(self.b, DAY, T, self.plan, T, deadline=sip_bot.now_ny() + sip_bot.timedelta(seconds=seconds))
+
+    def closes(self):
+        return {o["symbol"]: (o["side"], o["qty"]) for o in self.b.orders if "-x-" in o["cid"]}
+
+    def test_waits_for_the_cancel_to_be_confirmed(self):
+        self.open_today("ITW")
+        self.open_today("KEY", "sell", 1110)
+        self.assertEqual(self.flatten(), {})
+        self.assertEqual(self.b.rejected, [])
+        self.assertEqual(self.closes(), {"ITW": ("sell", 73), "KEY": ("buy", 1110)})
+        self.assertEqual(self.b.pos, {})
+
+    def test_one_failure_does_not_stop_the_rest_and_is_reported(self):
+        for s in ("AAA", "BBB", "CCC"):
+            self.open_today(s)
+        self.b.broken = {"AAA"}
+        self.assertEqual(self.flatten(0.2), {"AAA": 73})
+        self.assertEqual(set(self.b.pos), {"AAA"})
+        self.assertGreater(len(self.b.rejected), 1)   # it kept trying
+
+    def test_closes_leftovers_from_earlier_days(self):
+        self.b.past = [past("DASH", "buy", 120), past("L", "sell", 189), past("L", "buy", 164, "sip-20261110-s-")]
+        self.b.pos = {"DASH": held(120), "L": held(-25)}
+        self.assertEqual(self.flatten(), {})
+        self.assertEqual(self.closes(), {"DASH": ("sell", 120), "L": ("buy", 25)})
+
+    def test_leaves_other_bots_positions_alone(self):
+        # XOM was never ours. DASH was ours, was closed by hand, and the crossover bot bought it later.
+        self.b.past = [past("XOM", "buy", 10, "abc-"), past("DASH", "buy", 120), past("DASH", "sell", 120, "by-hand-"),
+                       past("DASH", "buy", 50, "abc-")]
+        self.b.pos = {"XOM": held(10), "DASH": held(50)}
+        self.assertEqual(self.flatten(), {})
+        self.assertEqual(self.closes(), {})
+
+    def test_retry_gets_a_new_order_id(self):
+        self.open_today("AAA")
+        self.b.orders.append({"id": "x1", "cid": PRE + "x-AAA", "symbol": "AAA", "side": "sell", "type": "market",
+                              "status": "rejected", "qty": 73, "filled_qty": 0.0, "filled_avg_price": None, "stop_price": None})
+        self.assertEqual(self.flatten(), {})
+        self.assertIn(PRE + "x-AAA-2", [o["cid"] for o in self.b.orders])
+
+    def test_survives_a_connection_error(self):
+        self.open_today("AAA")
+        real, fails = self.b.positions, [1, 1]
+
+        def flaky():
+            if fails:
+                fails.pop()
+                raise ConnectionError("down")
+            return real()
+        self.b.positions = flaky
+        self.assertEqual(self.flatten(), {})
+        self.assertEqual(self.b.pos, {})
 
 
 class LateStartTests(EntryBase):
