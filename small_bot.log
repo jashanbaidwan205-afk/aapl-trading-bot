@@ -12285,3 +12285,39 @@ alpaca.common.exceptions.APIError: {"code":42210000,"market_price":"84.16","mess
 2026-12-16 15:55:20 ET  INFO     Flatten: sell MGM x1.6811
 2026-12-16 15:55:35 ET  INFO     End of day: STILL OPEN: {'AMCR': {'qty': 2.6367, 'market_value': 105.850322, 'avg_entry_price': 40.205686}, 'MGM': {'qty': 1.6811, 'market_value': 54.627345, 'avg_entry_price': 32.820637}}
 2026-12-16 15:55:35 ET  INFO     Account at the close: $932.54 (started the day at $928.74)
+2026-12-17 09:11:27 ET  INFO     ---- Day trader 2026-12-17 phase day (dry_run=False); entries until 15:30, flat at 15:55 ----
+2026-12-17 09:13:26 ET  INFO     Prepared 503 stocks before the open
+2026-12-17 09:35:08 ET  INFO     Stocks in play for 2026-12-17: UNP(l,65.38x), LEN(l,14.31x), VLTO(l,8.78x), ACN(s,7.46x), CMS(l,6.97x), JBL(l,6.91x), VRT(l,6.36x), NUE(s,5.77x), SHW(l,5.13x), ILMN(s,5.09x), EXE(l,4.79x), MRNA(s,4.49x), PLD(l,4.03x), SW(l,3.91x), LOW(l,3.84x), CLX(l,3.76x), STT(s,3.51x), CB(l,3.44x), STZ(l,3.42x), CFG(l,3.29x)
+2026-12-17 09:35:12 ET  INFO     Breakout: buy UNP x0.6732 at market (level 276.66, last 276.66, rank 1, rvol 65.4)
+2026-12-17 09:35:13 ET  INFO     Breakout: buy VLTO x1.6361 at market (level 113.83, last 113.83, rank 3, rvol 8.8)
+2026-12-17 09:35:13 ET  INFO     Breakout with no room: long EXE @ 80.81 (limit full)
+2026-12-17 09:35:14 ET  INFO     Breakout with no room: long STZ @ 137.00 (limit full)
+2026-12-17 09:35:18 ET  INFO     Entry filled: long UNP x0.6732 @ 276.28 -> stop 275.71
+2026-12-17 09:35:18 ET  INFO     Breakout with no room: long SW @ 37.86 (limit full)
+2026-12-17 09:35:19 ET  INFO     Breakout with no room: long CLX @ 109.53 (limit full)
+2026-12-17 09:35:31 ET  INFO     Breakout with no room: long JBL @ 297.07 (limit full)
+2026-12-17 09:35:34 ET  INFO     Entry filled: long VLTO x1.6361 @ 114.52 -> stop 114.29
+2026-12-17 09:35:35 ET  WARNING  Stop for VLTO x1.6361 @ 114.29 rejected (1 so far): {"code":42210000,"market_price":"113.99","message":"stop price must be less than current price","stop_price":"114.29"}
+2026-12-17 09:35:35 ET  INFO     Stopped out: VLTO x1.6361 at market (price already past the stop 114.29)
+2026-12-17 09:38:45 ET  INFO     Breakout: buy PLD x1.4712 at market (level 126.39, last 126.48, rank 13, rvol 4.0)
+2026-12-17 09:39:01 ET  INFO     Entry filled: long PLD x1.4712 @ 126.59 -> stop 126.37
+2026-12-17 09:40:39 ET  INFO     Breakout: buy CFG x3.4367 at market (level 54.12, last 54.15, rank 20, rvol 3.3)
+2026-12-17 09:40:46 ET  INFO     Entry filled: long CFG x3.4367 @ 54.16 -> stop 54.01
+2026-12-17 09:41:23 ET  INFO     Breakout with no room: long CB @ 349.37 (limit full)
+2026-12-17 09:54:06 ET  INFO     Breakout: buy CMS x2.7139 at market (level 68.41, last 68.42, rank 5, rvol 7.0)
+2026-12-17 09:54:09 ET  INFO     Entry filled: long CMS x2.7139 @ 68.43 -> stop 68.32
+2026-12-17 09:56:43 ET  INFO     Breakout: buy VRT x0.9565 at market (level 193.91, last 194.14, rank 7, rvol 6.4)
+2026-12-17 09:56:46 ET  INFO     Entry filled: long VRT x0.9565 @ 194.23 -> stop 193.07
+2026-12-17 09:58:18 ET  INFO     Breakeven: long CMS reached 68.54 (+1R); stop moved to 68.43
+2026-12-17 10:03:46 ET  INFO     Breakout: buy LEN x2.7661 at market (level 67.15, last 67.15, rank 2, rvol 14.3)
+2026-12-17 10:03:50 ET  INFO     Entry filled: long LEN x2.7661 @ 67.21 -> stop 66.92
+2026-12-17 12:04:56 ET  INFO     Breakout: buy SHW x0.5561 at market (level 333.53, last 333.56, rank 9, rvol 5.1)
+2026-12-17 12:05:00 ET  INFO     Entry filled: long SHW x0.5561 @ 333.57 -> stop 332.69
+2026-12-17 12:53:46 ET  INFO     Breakeven: long SHW reached 334.46 (+1R); stop moved to 333.57
+2026-12-17 13:12:25 ET  INFO     Breakout: buy LOW x0.8627 at market (level 215.01, last 215.08, rank 15, rvol 3.8)
+2026-12-17 13:12:28 ET  INFO     Entry filled: long LOW x0.8627 @ 215.11 -> stop 214.57
+2026-12-17 15:00:32 ET  INFO     ---- Day trader 2026-12-17 phase close (dry_run=False); entries until 15:30, flat at 15:55 ----
+2026-12-17 15:55:16 ET  INFO     Flatten: sell GILD x1.1466
+2026-12-17 15:55:20 ET  INFO     Flatten: sell SHW x0.5561
+2026-12-17 15:55:39 ET  INFO     End of day: all day-trade positions closed
+2026-12-17 15:55:40 ET  INFO     Account at the close: $928.21 (started the day at $931.10)
