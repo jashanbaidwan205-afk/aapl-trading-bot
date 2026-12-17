@@ -324,6 +324,127 @@ class FlattenTests(unittest.TestCase):
         self.assertEqual(self.b.pos, {})
 
 
+class StopTests(unittest.TestCase):
+    """Partial fills, refused stops and refused entries, as Alpaca really behaved."""
+
+    def setUp(self):
+        self.b, self.plan = SlowBroker(checks=0), {"events": []}
+        self.b.stop_error = {}
+        real = self.b.stop_order
+
+        def stop_order(symbol, qty, side, price, cid):
+            if symbol in self.b.stop_error:
+                raise RuntimeError(self.b.stop_error[symbol])
+            real(symbol, qty, side, price, cid)
+        self.b.stop_order = stop_order
+        self.p = [self.pick("AAA"), self.pick("BBB")]
+        self.q = {s: {"last": 100.0, "high": 100.0, "low": 100.0} for s in ("AAA", "BBB")}
+        self._be = sip_bot.config.SIP_BREAKEVEN_R
+        sip_bot.config.SIP_BREAKEVEN_R = None
+
+    def tearDown(self):
+        sip_bot.config.SIP_BREAKEVEN_R = self._be
+
+    def pick(self, s):
+        return {"symbol": s, "side": "long", "level": 100.0, "stop_dist": 0.5, "rank": 1, "rvol": 5, "atr": 5, "state": "entered"}
+
+    def entry(self, sym, qty, filled, sign=1):
+        """Put an entry in the account with `filled` of `qty` shares done."""
+        cid = PRE + "e-" + sym + "-a10000"
+        self.b.orders = [o for o in self.b.orders if o["cid"] != cid]
+        self.b.orders.append({"id": cid, "cid": cid, "symbol": sym, "side": "buy" if sign > 0 else "sell", "type": "market",
+                              "status": "filled" if filled == qty else "partially_filled", "qty": qty,
+                              "filled_qty": float(filled), "filled_avg_price": 100.0, "stop_price": None})
+        self.b.pos[sym] = {"qty": float(filled) * sign, "market_value": filled * 100.0 * sign, "avg_entry_price": 100.0}
+
+    def go(self, entries=False):
+        sip_bot.manage(self.b, self.p, DAY, T, T, entries, self.plan, quotes=self.q)
+
+    def stops(self, sym="AAA"):
+        return [(o["qty"], o["stop_price"], o["type"], o["status"]) for o in self.b.orders if o["symbol"] == sym and "-s-" in o["cid"]]
+
+    def test_later_fills_get_a_stop_too(self):
+        self.entry("AAA", 189, 164)
+        self.go()
+        self.entry("AAA", 189, 189)
+        self.go()
+        self.go()
+        self.assertEqual([(s[0], s[1]) for s in self.stops()], [(164, 99.5), (25, 99.5)])
+        fills = [e for e in self.plan["events"] if e["event"] == "entry filled"]
+        self.assertEqual([e["qty"] for e in fills], [189])   # one row, with the full size
+
+    def test_added_shares_use_the_breakeven_price(self):
+        sip_bot.config.SIP_BREAKEVEN_R = 1.0
+        self.entry("AAA", 189, 164)
+        self.go()
+        self.q["AAA"] = {"last": 100.7, "high": 100.7, "low": 100.6}
+        self.go()
+        self.entry("AAA", 189, 189)
+        self.go()
+        self.assertEqual([s[1] for s in self.stops() if s[3] == "new"], [100.0, 100.0])
+
+    def test_price_already_past_the_stop_closes_at_market(self):
+        self.entry("AAA", 189, 189)
+        self.b.stop_error["AAA"] = "stop price must be less than current price"
+        self.go()
+        self.assertEqual([(s[0], s[2]) for s in self.stops()], [(189, "market")])
+        self.go()                                     # still working: not sold twice
+        self.assertEqual(len(self.stops()), 1)
+        o = next(o for o in self.b.orders if "-s-" in o["cid"])
+        o.update(status="filled", filled_qty=o["qty"])
+        self.go()                                     # filled, but the position list is a moment behind
+        self.assertEqual(len(self.stops()), 1)
+
+    def test_wash_trade_refusal_waits_unless_past_the_stop(self):
+        self.entry("AAA", 189, 164)
+        self.b.stop_error["AAA"] = "potential wash trade detected"
+        self.go()
+        self.assertEqual(self.stops(), [])            # price is fine: wait for the rest to fill
+        self.q["AAA"]["last"] = 99.4
+        self.go()                                     # past the stop: drop the rest of the entry...
+        self.assertEqual(self.b.orders[0]["status"], "pending_cancel")
+        self.go()
+        self.go()                                     # ...then close what filled
+        self.assertEqual([(s[0], s[2]) for s in self.stops()], [(164, "market")])
+
+    def test_one_refused_stop_does_not_hold_up_the_others(self):
+        self.entry("AAA", 189, 164)
+        self.entry("BBB", 189, 189)
+        self.b.stop_error["AAA"] = "potential wash trade detected"
+        self.go()
+        self.assertEqual([s[0] for s in self.stops("BBB")], [189])
+
+    def test_no_new_stop_after_the_stop_filled(self):
+        self.entry("AAA", 189, 189)
+        self.go()
+        self.b.orders[-1].update(status="filled", filled_qty=189)
+        self.go()                                     # position list still shows the shares
+        self.assertEqual(len(self.stops()), 1)
+
+    def test_refused_entry_is_dropped_and_others_still_trade(self):
+        for p in self.p:
+            del p["state"]
+        real = self.b.market_order
+
+        def market_order(symbol, qty, side, cid):
+            if symbol == "AAA":
+                raise RuntimeError("asset not found")
+            real(symbol, qty, side, cid)
+        self.b.market_order = market_order
+        for _ in range(4):
+            self.go(entries=True)
+        self.assertEqual([p["state"] for p in self.p], ["order rejected", "entered"])
+        self.assertEqual(self.p[0]["entry_rejects"], 3)
+
+    def test_short_past_its_stop_is_bought_back(self):
+        self.p[0]["side"] = "short"
+        self.entry("AAA", 10, 10, sign=-1)
+        self.b.stop_error["AAA"] = "stop price must be greater than current price"
+        self.go()
+        o = next(o for o in self.b.orders if "-s-" in o["cid"])
+        self.assertEqual((o["side"], o["type"], o["qty"]), ("buy", "market", 10))
+
+
 class LateStartTests(EntryBase):
     def test_picks_already_past_their_level_are_skipped(self):
         plan = {"picks": self.p, "events": []}

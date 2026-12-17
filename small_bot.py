@@ -338,6 +338,74 @@ def fmt_qty(q: float) -> str:
 # ---------------------------------------------------------------------------
 OPEN_STATUSES = {"new", "accepted", "pending_new", "partially_filled", "held", "accepted_for_bidding", "pending_replace"}
 
+WORKING_STATUSES = OPEN_STATUSES | {"pending_cancel"}   # the broker may still be reserving shares for these
+MAX_ENTRY_TRIES = 3
+
+
+def protect(broker, e: dict, orders: list[dict], positions: dict, pick: dict, day: str, t: datetime, plan: dict,
+            quotes: dict | None):
+    """Keep a stop on every open share of one filled (or partly filled) entry `e`. Shares that fill after
+    the first stop get a stop of their own. If the price is already past the stop, the broker refuses it,
+    so those shares are closed at market instead."""
+    pre, sym, long = prefix(day), e["symbol"], pick["side"] == "long"
+    mine = [o for o in orders if o["symbol"] == sym and "-e-" not in o["cid"]]
+    stops = [o for o in mine if o["cid"].startswith(pre + "s-")]
+    fill = e["filled_avg_price"] or pick["level"]
+    first = fill - pick["stop_dist"] if long else fill + pick["stop_dist"]
+
+    filled = next((v for v in plan["events"] if v["symbol"] == sym and v["event"] == "entry filled"), None)
+    if filled is None or filled["qty"] != e["filled_qty"]:
+        aimed = pick["level"]
+        slip = (fill - aimed) / aimed * 100 if long else (aimed - fill) / aimed * 100
+        row = {"time": hm(t), "symbol": sym, "event": "entry filled", "price": fill, "qty": e["filled_qty"],
+               "stop": round(first, 2), "aimed": aimed, "slippage_pct": round(slip, 4)}
+        if filled is None:
+            plan["events"].append(row)
+        else:
+            filled.update(row, time=filled["time"])   # more of the same order filled
+        log.info("Entry filled: %s %s x%s @ %.2f -> stop %.2f", pick["side"], sym, fmt_qty(e["filled_qty"]), fill, first)
+
+    # Open shares: what our own orders say, and never more than the account really holds.
+    held = positions.get(sym, {}).get("qty", 0.0) * (1 if long else -1)
+    left = min(e["filled_qty"] - sum(o["filled_qty"] for o in mine), held)
+    covered = sum(o["qty"] - o["filled_qty"] for o in mine if o["status"] in WORKING_STATUSES)
+    qty = round(left - covered, 9) if left - covered > 1e-6 else 0
+    if qty <= 0:
+        return
+
+    # Same price as this trade's other stops, so shares added after a move to breakeven get that price too.
+    prices = [first] + [o["stop_price"] for o in stops if o["stop_price"] and o["status"] != "rejected"]
+    stop_px, side = (max(prices), "sell") if long else (min(prices), "buy")
+    # The number only goes up once the last stop shows in the order list, so a repeat is refused by the broker.
+    n = sum(1 for o in stops if not o["cid"].endswith("-be"))
+    cid = f"{pre}s-{sym}" + (f"-{n + 1}" if n else "")
+    try:
+        broker.stop_order(sym, qty, side, stop_px, cid)
+        if n:
+            log.info("Stop added: %s x%s @ %.2f", sym, fmt_qty(qty), stop_px)
+        return
+    except Exception as exc:  # noqa: BLE001
+        tries = pick["stop_rejects"] = pick.get("stop_rejects", 0) + 1
+        if tries == 1 or tries % 20 == 0:
+            log.warning("Stop for %s x%s @ %.2f rejected (%d so far): %s", sym, fmt_qty(qty), stop_px, tries, exc)
+        past = "than current price" in str(exc)   # "stop price must be less|greater than current price"
+
+    if not past:   # refused for another reason: check the price ourselves, as the stop would have
+        q = (quotes if quotes is not None else get_quotes([sym], day)).get(sym)
+        past = bool(q) and (q["last"] <= stop_px if long else q["last"] >= stop_px)
+    if not past:
+        return
+    if e["status"] in WORKING_STATUSES:
+        # The broker refuses to sell while the rest of the buy is open (or the reverse): cancel it, close next pass.
+        if e["status"] != "pending_cancel":
+            broker.cancel(e["id"])
+            log.info("%s is past its stop: cancelled the unfilled rest of the entry", sym)
+        return
+    broker.market_order(sym, qty, side, cid)
+    plan["events"].append({"time": hm(t), "symbol": sym, "event": "stopped out at market", "qty": qty,
+                           "stop": round(stop_px, 2)})
+    log.info("Stopped out: %s x%s at market (price already past the stop %.2f)", sym, fmt_qty(qty), stop_px)
+
 
 def manage(broker, picks: list[dict], day: str, t: datetime, since: datetime, allow_entries: bool, plan: dict,
            quotes: dict | None = None):
@@ -349,30 +417,15 @@ def manage(broker, picks: list[dict], day: str, t: datetime, since: datetime, al
     acct = broker.account()
     equity = acct["equity"]
 
-    # 1) protective stop for every filled (or partly filled) entry
+    # 1) a protective stop on every filled share; trouble with one stock never holds up the others
     for o in orders:
-        if "-e-" not in o["cid"] or o["filled_qty"] <= 0:
+        pick = next((p for p in picks if p["symbol"] == o["symbol"]), None)
+        if "-e-" not in o["cid"] or o["filled_qty"] <= 0 or pick is None:
             continue
-        sym = o["symbol"]
-        pick = next((p for p in picks if p["symbol"] == sym), None)
-        stop_cid = pre + "s-" + sym
-        if stop_cid in by_cid or pick is None:
-            continue
-        held = positions.get(sym, {}).get("qty", 0.0)
-        qty = round(min(abs(held), o["filled_qty"]) if held else o["filled_qty"], 9)
-        if qty <= 0:
-            continue
-        fill = o["filled_avg_price"] or pick["level"]
-        if pick["side"] == "long":
-            stop_px, side = fill - pick["stop_dist"], "sell"
-        else:
-            stop_px, side = fill + pick["stop_dist"], "buy"
-        broker.stop_order(sym, qty, side, stop_px, stop_cid)
-        aimed = pick["level"]
-        slip = (fill - aimed) / aimed * 100 if pick["side"] == "long" else (aimed - fill) / aimed * 100
-        plan["events"].append({"time": hm(t), "symbol": sym, "event": "entry filled", "price": fill, "qty": qty,
-                               "stop": round(stop_px, 2), "aimed": aimed, "slippage_pct": round(slip, 4)})
-        log.info("Entry filled: %s %s x%s @ %.2f -> stop %.2f", pick["side"], sym, fmt_qty(qty), fill, stop_px)
+        try:
+            protect(broker, o, orders, positions, pick, day, t, plan, quotes)
+        except Exception as exc:  # noqa: BLE001
+            log.warning("Could not protect %s, will try again: %s", o["symbol"], exc)
 
     todo = [p for p in picks if not p.get("state")] if allow_entries else []
     # stops still at their first price, for the move to breakeven
@@ -380,7 +433,7 @@ def manage(broker, picks: list[dict], day: str, t: datetime, since: datetime, al
     to_move = []
     if be_r:
         for o in orders:
-            if "-s-" in o["cid"] and not o["cid"].endswith("-be") and o["status"] in OPEN_STATUSES                     and o["cid"] + "-be" not in by_cid:
+            if "-s-" in o["cid"] and o["type"] == "stop" and not o["cid"].endswith("-be") and o["status"] in OPEN_STATUSES                     and o["cid"] + "-be" not in by_cid:
                 to_move.append(o)
     if not todo and not to_move:
         return
@@ -404,8 +457,9 @@ def manage(broker, picks: list[dict], day: str, t: datetime, since: datetime, al
         except Exception as exc:  # noqa: BLE001  (e.g. the stop filled a moment ago)
             log.warning("Could not move %s's stop to breakeven: %s", sym, exc)
             continue
-        plan["events"].append({"time": hm(t), "symbol": sym, "event": "stop moved to breakeven",
-                               "price": q["last"], "stop": round(fill, 2)})
+        if not any(v["symbol"] == sym and v["event"] == "stop moved to breakeven" for v in plan["events"]):
+            plan["events"].append({"time": hm(t), "symbol": sym, "event": "stop moved to breakeven",
+                                   "price": q["last"], "stop": round(fill, 2)})
         log.info("Breakeven: %s %s reached %.2f (+%gR); stop moved to %.2f", pick["side"], sym, trigger, be_r, fill)
 
     if not todo:
@@ -455,7 +509,16 @@ def manage(broker, picks: list[dict], day: str, t: datetime, since: datetime, al
                 plan["events"].append({"time": hm(t), "symbol": p["symbol"], "event": "skipped: not shortable"})
                 continue
         side = "buy" if long else "sell"
-        broker.market_order(p["symbol"], qty, side, entry_cid(day, p))
+        if entry_cid(day, p) not in by_cid:   # it can be there already if the reply to an earlier try was lost
+            try:
+                broker.market_order(p["symbol"], qty, side, entry_cid(day, p))
+            except Exception as exc:  # noqa: BLE001
+                p["entry_rejects"] = p.get("entry_rejects", 0) + 1
+                log.warning("Entry for %s rejected (try %d of %d): %s", p["symbol"], p["entry_rejects"], MAX_ENTRY_TRIES, exc)
+                if p["entry_rejects"] >= MAX_ENTRY_TRIES:
+                    p["state"] = "order rejected"
+                    plan["events"].append({"time": hm(t), "symbol": p["symbol"], "event": "skipped: order rejected"})
+                continue
         p.update(state="entered", detect_price=px, notional=notional, detect_time=hm(t))
         pending += notional
         plan["events"].append({"time": hm(t), "symbol": p["symbol"], "event": f"entry order {side} market",
@@ -535,7 +598,6 @@ def cancel_entries(broker, day, since, plan, t):
             log.info("Cancelled unfilled entry for %s", o["symbol"])
 
 
-WORKING_STATUSES = OPEN_STATUSES | {"pending_cancel"}   # the broker may still be reserving shares for these
 LEFTOVER_LOOKBACK_DAYS = 365
 FLATTEN_ROUND_SECONDS = 3
 
