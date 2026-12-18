@@ -12321,3 +12321,29 @@ alpaca.common.exceptions.APIError: {"code":42210000,"market_price":"84.16","mess
 2026-12-17 15:55:20 ET  INFO     Flatten: sell SHW x0.5561
 2026-12-17 15:55:39 ET  INFO     End of day: all day-trade positions closed
 2026-12-17 15:55:40 ET  INFO     Account at the close: $928.21 (started the day at $931.10)
+2026-12-18 09:11:31 ET  INFO     ---- Day trader 2026-12-18 phase day (dry_run=False); entries until 15:30, flat at 15:55 ----
+2026-12-18 09:13:25 ET  INFO     Prepared 503 stocks before the open
+2026-12-18 09:35:06 ET  INFO     Stocks in play for 2026-12-18: DRI(s,33.24x), SYK(s,11.43x), RDDT(l,10.67x), DAL(s,10.13x), RCL(l,9.7x), MSI(l,9.06x), VMC(s,8.62x), GM(l,7.29x), COR(l,6.58x), SYY(s,5.71x), CHRW(l,5.45x), MDT(s,5.32x), CEG(l,5.26x), BDX(s,5.25x), EVRG(s,5.18x), LUV(l,4.91x), PYPL(l,4.78x), ECHO(l,4.61x), LLY(s,4.49x), PEP(l,4.31x)
+2026-12-18 09:35:09 ET  INFO     Breakout: buy MSI x0.3353 at market (level 553.58, last 553.58, rank 6, rvol 9.1)
+2026-12-18 09:35:10 ET  INFO     Breakout: buy ECHO x1.8366 at market (level 100.92, last 101.07, rank 18, rvol 4.6)
+2026-12-18 09:35:10 ET  INFO     Breakout with no room: long PEP @ 138.34 (limit full)
+2026-12-18 09:35:14 ET  INFO     Entry filled: long MSI x0.3353 @ 554.03 -> stop 552.84
+2026-12-18 09:35:23 ET  INFO     Entry filled: long ECHO x1.8366 @ 101.51 -> stop 101.13
+2026-12-18 09:35:23 ET  WARNING  Stop for ECHO x1.8366 @ 101.13 rejected (1 so far): {"code":42210000,"market_price":"101.12","message":"stop price must be less than current price","stop_price":"101.13"}
+2026-12-18 09:35:23 ET  INFO     Stopped out: ECHO x1.8366 at market (price already past the stop 101.13)
+2026-12-18 09:35:23 ET  INFO     Breakout with no room: long GM @ 83.71 (limit full)
+2026-12-18 09:36:03 ET  INFO     Breakout: buy CHRW x1.2452 at market (level 148.63, last 148.93, rank 11, rvol 5.5)
+2026-12-18 09:36:07 ET  INFO     Breakout with no room: long COR @ 355.86 (limit full)
+2026-12-18 09:36:19 ET  INFO     Entry filled: long CHRW x1.2452 @ 149.12 -> stop 148.53
+2026-12-18 09:36:29 ET  INFO     Breakout with no room: long PYPL @ 54.49 (limit full)
+2026-12-18 09:37:00 ET  INFO     Breakout with no room: long LUV @ 41.69 (limit full)
+2026-12-18 09:40:27 ET  INFO     Breakeven: long MSI reached 555.22 (+1R); stop moved to 554.03
+2026-12-18 09:43:42 ET  INFO     Breakout with no room: long RCL @ 317.23 (limit full)
+2026-12-18 10:01:52 ET  INFO     Breakout: buy CEG x0.6856 at market (level 270.65, last 270.69, rank 13, rvol 5.3)
+2026-12-18 10:01:55 ET  INFO     Entry filled: long CEG x0.6856 @ 270.73 -> stop 269.59
+2026-12-18 13:02:55 ET  INFO     Breakout: buy RDDT x1.7045 at market (level 108.79, last 108.83, rank 3, rvol 10.7)
+2026-12-18 13:02:59 ET  INFO     Entry filled: long RDDT x1.7045 @ 108.89 -> stop 108.44
+2026-12-18 15:00:24 ET  INFO     ---- Day trader 2026-12-18 phase close (dry_run=False); entries until 15:30, flat at 15:55 ----
+2026-12-18 15:55:19 ET  INFO     Flatten: sell MSI x0.3353
+2026-12-18 15:55:23 ET  INFO     End of day: all day-trade positions closed
+2026-12-18 15:55:23 ET  INFO     Account at the close: $926.27 (started the day at $928.16)
