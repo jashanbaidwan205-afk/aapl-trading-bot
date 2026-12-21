@@ -1,283 +1,273 @@
 {
- "date": "2026-12-17",
+ "date": "2026-12-21",
  "picks": [
   {
-   "symbol": "UNP",
-   "rvol": 65.38,
+   "symbol": "HONA",
+   "rvol": 12.86,
    "side": "long",
-   "level": 276.66,
-   "atr": 5.6679,
-   "stop_dist": 0.5668,
-   "first_open": 275.42,
-   "first_close": 276.66,
+   "level": 171.57,
+   "atr": 6.6093,
+   "stop_dist": 0.6609,
+   "first_open": 170.92,
+   "first_close": 171.44,
    "rank": 1,
-   "state": "entered",
-   "detect_price": 276.66,
-   "notional": 19089.54,
-   "detect_time": "09:35",
-   "stop_rejects": 4
+   "state": "missed: no room"
   },
   {
-   "symbol": "LEN",
-   "rvol": 14.31,
-   "side": "long",
-   "level": 67.15,
-   "atr": 2.8521,
-   "stop_dist": 0.2852,
-   "first_open": 64.665,
-   "first_close": 66.59,
-   "rank": 2,
-   "state": "entered",
-   "detect_price": 67.27,
-   "notional": 19037.41,
-   "detect_time": "10:03"
-  },
-  {
-   "symbol": "VLTO",
-   "rvol": 8.78,
-   "side": "long",
-   "level": 113.83,
-   "atr": 2.2898,
-   "stop_dist": 0.229,
-   "first_open": 113.815,
-   "first_close": 113.835,
-   "rank": 3,
-   "state": "entered",
-   "detect_price": 113.835,
-   "notional": 19124.28,
-   "detect_time": "09:35",
-   "stop_rejects": 2
-  },
-  {
-   "symbol": "ACN",
-   "rvol": 7.46,
+   "symbol": "RSG",
+   "rvol": 9.99,
    "side": "short",
-   "level": 215.96,
-   "atr": 11.1193,
-   "stop_dist": 1.1119,
-   "first_open": 226.895,
-   "first_close": 218.67,
+   "level": 240.58,
+   "atr": 4.1229,
+   "stop_dist": 0.4123,
+   "first_open": 241.29,
+   "first_close": 240.715,
+   "rank": 2,
+   "state": "missed: no room"
+  },
+  {
+   "symbol": "ADP",
+   "rvol": 9.17,
+   "side": "short",
+   "level": 307.75,
+   "atr": 6.7749,
+   "stop_dist": 0.6775,
+   "first_open": 310.085,
+   "first_close": 309.28,
+   "rank": 3,
+   "state": "missed: no room"
+  },
+  {
+   "symbol": "HLT",
+   "rvol": 9.08,
+   "side": "long",
+   "level": 353.0,
+   "atr": 6.755,
+   "stop_dist": 0.6755,
+   "first_open": 351.81,
+   "first_close": 352.02,
    "rank": 4,
    "state": "entered",
-   "detect_price": 215.53,
-   "notional": 19182.170000000002,
-   "detect_time": "09:39"
+   "detect_price": 353.05,
+   "notional": 19064.7,
+   "detect_time": "12:18"
   },
   {
-   "symbol": "CMS",
-   "rvol": 6.97,
+   "symbol": "RMD",
+   "rvol": 8.29,
    "side": "long",
-   "level": 68.41,
-   "atr": 1.0964,
-   "stop_dist": 0.1096,
-   "first_open": 67.72,
-   "first_close": 68.405,
+   "level": 242.3,
+   "atr": 6.1471,
+   "stop_dist": 0.6147,
+   "first_open": 241.0,
+   "first_close": 242.3,
    "rank": 5,
    "state": "entered",
-   "detect_price": 68.42,
-   "notional": 19089.18,
-   "detect_time": "09:54"
+   "detect_price": 242.3,
+   "notional": 19141.7,
+   "detect_time": "09:35",
+   "stop_rejects": 1
   },
   {
-   "symbol": "JBL",
-   "rvol": 6.91,
+   "symbol": "CEG",
+   "rvol": 5.68,
    "side": "long",
-   "level": 296.65,
-   "atr": 12.9229,
-   "stop_dist": 1.2923,
-   "first_open": 291.365,
-   "first_close": 296.44,
+   "level": 281.22,
+   "atr": 11.6239,
+   "stop_dist": 1.1624,
+   "first_open": 277.995,
+   "first_close": 279.6,
    "rank": 6,
    "state": "entered",
-   "detect_price": 296.83,
-   "notional": 18997.12,
-   "detect_time": "09:35",
-   "stop_rejects": 3
+   "detect_price": 281.29,
+   "notional": 19127.72,
+   "detect_time": "09:45"
   },
   {
-   "symbol": "VRT",
-   "rvol": 6.36,
+   "symbol": "TPR",
+   "rvol": 5.35,
    "side": "long",
-   "level": 193.91,
-   "atr": 11.5729,
-   "stop_dist": 1.1573,
-   "first_open": 190.245,
-   "first_close": 193.06,
+   "level": 124.1,
+   "atr": 4.3593,
+   "stop_dist": 0.4359,
+   "first_open": 121.355,
+   "first_close": 123.26,
    "rank": 7,
-   "state": "entered",
-   "detect_price": 194.14,
-   "notional": 19025.719999999998,
-   "detect_time": "09:56"
+   "state": "missed: no room"
   },
   {
-   "symbol": "NUE",
-   "rvol": 5.77,
+   "symbol": "PAYX",
+   "rvol": 5.28,
    "side": "short",
-   "level": 244.01,
-   "atr": 8.6393,
-   "stop_dist": 0.8639,
-   "first_open": 248.99,
-   "first_close": 246.685,
+   "level": 108.25,
+   "atr": 2.89,
+   "stop_dist": 0.289,
+   "first_open": 109.31,
+   "first_close": 108.245,
    "rank": 8,
-   "state": "no breakout"
+   "state": "entered",
+   "detect_price": 108.245,
+   "notional": 19159.365,
+   "detect_time": "09:35"
   },
   {
-   "symbol": "SHW",
-   "rvol": 5.13,
+   "symbol": "TWLO",
+   "rvol": 5.17,
    "side": "long",
-   "level": 333.53,
-   "atr": 8.8543,
-   "stop_dist": 0.8854,
-   "first_open": 329.53,
-   "first_close": 332.945,
+   "level": 173.24,
+   "atr": 8.6419,
+   "stop_dist": 0.8642,
+   "first_open": 170.745,
+   "first_close": 170.895,
    "rank": 9,
    "state": "entered",
-   "detect_price": 333.56,
-   "notional": 18679.36,
-   "detect_time": "12:04"
+   "detect_price": 173.52,
+   "notional": 19087.2,
+   "detect_time": "10:01",
+   "stop_rejects": 1
   },
   {
-   "symbol": "ILMN",
-   "rvol": 5.09,
-   "side": "short",
-   "level": 232.05,
-   "atr": 10.2929,
-   "stop_dist": 1.0293,
-   "first_open": 238.63,
-   "first_close": 232.215,
+   "symbol": "ODFL",
+   "rvol": 4.84,
+   "side": "long",
+   "level": 167.54,
+   "atr": 6.0381,
+   "stop_dist": 0.6038,
+   "first_open": 166.94,
+   "first_close": 167.385,
    "rank": 10,
    "state": "missed: no room"
   },
   {
-   "symbol": "EXE",
-   "rvol": 4.79,
-   "side": "long",
-   "level": 80.81,
-   "atr": 1.9106,
-   "stop_dist": 0.1911,
-   "first_open": 80.68,
-   "first_close": 80.815,
+   "symbol": "VST",
+   "rvol": 4.28,
+   "side": "short",
+   "level": 144.96,
+   "atr": 5.6946,
+   "stop_dist": 0.5695,
+   "first_open": 146.42,
+   "first_close": 145.3,
    "rank": 11,
+   "state": "no breakout"
+  },
+  {
+   "symbol": "PEG",
+   "rvol": 4.25,
+   "side": "long",
+   "level": 73.58,
+   "atr": 1.3651,
+   "stop_dist": 0.1365,
+   "first_open": 73.26,
+   "first_close": 73.295,
+   "rank": 12,
+   "state": "entered",
+   "detect_price": 73.58,
+   "notional": 19204.38,
+   "detect_time": "11:13"
+  },
+  {
+   "symbol": "TEL",
+   "rvol": 4.0,
+   "side": "long",
+   "level": 217.72,
+   "atr": 6.57,
+   "stop_dist": 0.657,
+   "first_open": 215.89,
+   "first_close": 217.72,
+   "rank": 13,
    "state": "missed: no room"
   },
   {
-   "symbol": "MRNA",
-   "rvol": 4.49,
+   "symbol": "TER",
+   "rvol": 3.72,
    "side": "short",
-   "level": 246.77,
-   "atr": 16.2186,
-   "stop_dist": 1.6219,
-   "first_open": 261.08,
-   "first_close": 250.11,
-   "rank": 12,
-   "state": "entered",
-   "detect_price": 246.0,
-   "notional": 19188.0,
-   "detect_time": "09:37"
-  },
-  {
-   "symbol": "PLD",
-   "rvol": 4.03,
-   "side": "long",
-   "level": 126.39,
-   "atr": 2.1685,
-   "stop_dist": 0.2169,
-   "first_open": 125.385,
-   "first_close": 126.3,
-   "rank": 13,
-   "state": "entered",
-   "detect_price": 126.485,
-   "notional": 19099.235,
-   "detect_time": "09:38"
-  },
-  {
-   "symbol": "SW",
-   "rvol": 3.91,
-   "side": "long",
-   "level": 37.8,
-   "atr": 1.6476,
-   "stop_dist": 0.1648,
-   "first_open": 37.53,
-   "first_close": 37.78,
+   "level": 239.82,
+   "atr": 15.8307,
+   "stop_dist": 1.5831,
+   "first_open": 244.525,
+   "first_close": 241.19,
    "rank": 14,
    "state": "missed: no room"
   },
   {
-   "symbol": "LOW",
-   "rvol": 3.84,
-   "side": "long",
-   "level": 215.01,
-   "atr": 5.3993,
-   "stop_dist": 0.5399,
-   "first_open": 212.6,
-   "first_close": 214.41,
+   "symbol": "WM",
+   "rvol": 3.63,
+   "side": "short",
+   "level": 234.99,
+   "atr": 4.0169,
+   "stop_dist": 0.4017,
+   "first_open": 235.74,
+   "first_close": 235.27,
    "rank": 15,
    "state": "entered",
-   "detect_price": 215.08,
-   "notional": 18927.04,
-   "detect_time": "13:12"
+   "detect_price": 234.625,
+   "notional": 19004.625,
+   "detect_time": "09:37",
+   "stop_rejects": 19
   },
   {
-   "symbol": "CLX",
-   "rvol": 3.76,
+   "symbol": "NWSA",
+   "rvol": 3.6,
    "side": "long",
-   "level": 109.42,
-   "atr": 2.6136,
-   "stop_dist": 0.2614,
-   "first_open": 107.67,
-   "first_close": 109.41,
+   "level": 25.99,
+   "atr": 0.5871,
+   "stop_dist": 0.0587,
+   "first_open": 25.885,
+   "first_close": 25.95,
    "rank": 16,
    "state": "missed: no room"
   },
   {
-   "symbol": "STT",
-   "rvol": 3.51,
-   "side": "short",
-   "level": 151.85,
-   "atr": 4.6121,
-   "stop_dist": 0.4612,
-   "first_open": 152.05,
-   "first_close": 151.97,
+   "symbol": "GOOGL",
+   "rvol": 3.36,
+   "side": "long",
+   "level": 296.65,
+   "atr": 8.5112,
+   "stop_dist": 0.8511,
+   "first_open": 294.2,
+   "first_close": 295.96,
    "rank": 17,
-   "state": "missed: no room"
+   "state": "no breakout"
   },
   {
-   "symbol": "CB",
-   "rvol": 3.44,
-   "side": "long",
-   "level": 348.63,
-   "atr": 5.979,
-   "stop_dist": 0.5979,
-   "first_open": 347.12,
-   "first_close": 348.56,
+   "symbol": "DHI",
+   "rvol": 3.32,
+   "side": "short",
+   "level": 129.78,
+   "atr": 4.3314,
+   "stop_dist": 0.4331,
+   "first_open": 130.18,
+   "first_close": 129.79,
    "rank": 18,
    "state": "entered",
-   "detect_price": 349.365,
-   "notional": 18865.71,
-   "detect_time": "09:41",
-   "stop_rejects": 1
+   "detect_price": 129.705,
+   "notional": 19196.34,
+   "detect_time": "09:39"
   },
   {
-   "symbol": "STZ",
-   "rvol": 3.42,
+   "symbol": "XOM",
+   "rvol": 3.31,
    "side": "long",
-   "level": 137.0,
-   "atr": 3.4729,
-   "stop_dist": 0.3473,
-   "first_open": 135.98,
-   "first_close": 137.0,
+   "level": 154.97,
+   "atr": 3.5036,
+   "stop_dist": 0.3504,
+   "first_open": 154.215,
+   "first_close": 154.41,
    "rank": 19,
-   "state": "missed: no room"
+   "state": "entered",
+   "detect_price": 155.0,
+   "notional": 19065.0,
+   "detect_time": "09:48"
   },
   {
-   "symbol": "CFG",
-   "rvol": 3.29,
-   "side": "long",
-   "level": 54.12,
-   "atr": 1.5313,
-   "stop_dist": 0.1531,
-   "first_open": 53.74,
-   "first_close": 54.02,
+   "symbol": "KMB",
+   "rvol": 3.1,
+   "side": "short",
+   "level": 102.49,
+   "atr": 2.3795,
+   "stop_dist": 0.238,
+   "first_open": 103.305,
+   "first_close": 102.49,
    "rank": 20,
    "state": "missed: no room"
   }
@@ -285,370 +275,261 @@
  "events": [
   {
    "time": "09:35",
-   "symbol": "UNP",
+   "symbol": "RMD",
    "event": "entry order buy market",
-   "price": 276.66,
-   "aimed": 276.66,
-   "qty": 69
+   "price": 242.3,
+   "aimed": 242.3,
+   "qty": 79
   },
   {
    "time": "09:35",
-   "symbol": "VLTO",
-   "event": "entry order buy market",
-   "price": 113.835,
-   "aimed": 113.83,
-   "qty": 168
+   "symbol": "PAYX",
+   "event": "entry order sell market",
+   "price": 108.245,
+   "aimed": 108.25,
+   "qty": 177
   },
   {
    "time": "09:35",
-   "symbol": "ILMN",
+   "symbol": "TEL",
    "event": "skipped: broke out while the 50% limit was full",
-   "price": 231.465
+   "price": 217.72
   },
   {
    "time": "09:35",
-   "symbol": "EXE",
+   "symbol": "KMB",
    "event": "skipped: broke out while the 50% limit was full",
-   "price": 80.815
+   "price": 102.42
   },
   {
    "time": "09:35",
-   "symbol": "STZ",
+   "symbol": "ODFL",
    "event": "skipped: broke out while the 50% limit was full",
-   "price": 137.0
+   "price": 168.41
   },
   {
    "time": "09:35",
-   "symbol": "SW",
+   "symbol": "TPR",
    "event": "skipped: broke out while the 50% limit was full",
-   "price": 37.82
-  },
-  {
-   "time": "09:35",
-   "symbol": "CLX",
-   "event": "skipped: broke out while the 50% limit was full",
-   "price": 109.53
-  },
-  {
-   "time": "09:35",
-   "symbol": "STT",
-   "event": "skipped: broke out while the 50% limit was full",
-   "price": 151.76
-  },
-  {
-   "time": "09:35",
-   "symbol": "UNP",
-   "event": "entry filled",
-   "price": 276.35,
-   "qty": 69,
-   "stop": 275.78,
-   "aimed": 276.66,
-   "slippage_pct": -0.1121
-  },
-  {
-   "time": "09:35",
-   "symbol": "VLTO",
-   "event": "entry filled",
-   "price": 114.517738,
-   "qty": 168,
-   "stop": 114.29,
-   "aimed": 113.83,
-   "slippage_pct": 0.6042
-  },
-  {
-   "time": "09:35",
-   "symbol": "VLTO",
-   "event": "stopped out at market",
-   "qty": 168,
-   "stop": 114.29
-  },
-  {
-   "time": "09:35",
-   "symbol": "JBL",
-   "event": "entry order buy market",
-   "price": 296.83,
-   "aimed": 296.65,
-   "qty": 64
-  },
-  {
-   "time": "09:35",
-   "symbol": "UNP",
-   "event": "stopped out at market",
-   "qty": 69,
-   "stop": 275.78
-  },
-  {
-   "time": "09:35",
-   "symbol": "JBL",
-   "event": "entry filled",
-   "price": 297.132499,
-   "qty": 64,
-   "stop": 295.84,
-   "aimed": 296.65,
-   "slippage_pct": 0.1626
+   "price": 124.13
   },
   {
    "time": "09:36",
-   "symbol": "JBL",
+   "symbol": "RMD",
+   "event": "entry filled",
+   "price": 242.99,
+   "qty": 79,
+   "stop": 242.38,
+   "aimed": 242.3,
+   "slippage_pct": 0.2848
+  },
+  {
+   "time": "09:36",
+   "symbol": "RMD",
    "event": "stopped out at market",
-   "qty": 64,
-   "stop": 295.84
+   "qty": 79,
+   "stop": 242.38
+  },
+  {
+   "time": "09:36",
+   "symbol": "PAYX",
+   "event": "entry filled",
+   "price": 108.15,
+   "qty": 177,
+   "stop": 108.44,
+   "aimed": 108.25,
+   "slippage_pct": 0.0924
+  },
+  {
+   "time": "09:36",
+   "symbol": "NWSA",
+   "event": "skipped: broke out while the 50% limit was full",
+   "price": 26.045
+  },
+  {
+   "time": "09:36",
+   "symbol": "HONA",
+   "event": "skipped: broke out while the 50% limit was full",
+   "price": 172.27
   },
   {
    "time": "09:37",
-   "symbol": "MRNA",
-   "event": "entry order sell market",
-   "price": 246.0,
-   "aimed": 246.77,
-   "qty": 78
+   "symbol": "PAYX",
+   "event": "stop moved to breakeven",
+   "price": 107.71,
+   "stop": 108.15
   },
   {
    "time": "09:37",
-   "symbol": "MRNA",
-   "event": "entry filled",
-   "price": 245.01,
-   "qty": 78,
-   "stop": 246.63,
-   "aimed": 246.77,
-   "slippage_pct": 0.7132
-  },
-  {
-   "time": "09:38",
-   "symbol": "PLD",
-   "event": "entry order buy market",
-   "price": 126.485,
-   "aimed": 126.39,
-   "qty": 151
-  },
-  {
-   "time": "09:38",
-   "symbol": "PLD",
-   "event": "entry filled",
-   "price": 126.59,
-   "qty": 151,
-   "stop": 126.37,
-   "aimed": 126.39,
-   "slippage_pct": 0.1582
-  },
-  {
-   "time": "09:39",
-   "symbol": "ACN",
+   "symbol": "WM",
    "event": "entry order sell market",
-   "price": 215.53,
-   "aimed": 215.96,
-   "qty": 89
+   "price": 234.625,
+   "aimed": 234.99,
+   "qty": 81
+  },
+  {
+   "time": "09:37",
+   "symbol": "WM",
+   "event": "entry filled",
+   "price": 234.744444,
+   "qty": 81,
+   "stop": 235.15,
+   "aimed": 234.99,
+   "slippage_pct": 0.1045
+  },
+  {
+   "time": "09:38",
+   "symbol": "WM",
+   "event": "stopped out at market",
+   "qty": 81,
+   "stop": 235.15
   },
   {
    "time": "09:39",
-   "symbol": "ACN",
+   "symbol": "DHI",
+   "event": "entry order sell market",
+   "price": 129.705,
+   "aimed": 129.78,
+   "qty": 148
+  },
+  {
+   "time": "09:39",
+   "symbol": "DHI",
    "event": "entry filled",
-   "price": 215.17,
-   "qty": 89,
-   "stop": 216.28,
-   "aimed": 215.96,
-   "slippage_pct": 0.3658
+   "price": 129.51,
+   "qty": 148,
+   "stop": 129.94,
+   "aimed": 129.78,
+   "slippage_pct": 0.208
+  },
+  {
+   "time": "09:39",
+   "symbol": "TER",
+   "event": "skipped: broke out while the 50% limit was full",
+   "price": 239.81
   },
   {
    "time": "09:40",
-   "symbol": "CFG",
+   "symbol": "RSG",
    "event": "skipped: broke out while the 50% limit was full",
-   "price": 54.15
+   "price": 239.95
   },
   {
-   "time": "09:41",
-   "symbol": "CB",
+   "time": "09:40",
+   "symbol": "ADP",
+   "event": "skipped: broke out while the 50% limit was full",
+   "price": 307.725
+  },
+  {
+   "time": "09:45",
+   "symbol": "CEG",
    "event": "entry order buy market",
-   "price": 349.365,
-   "aimed": 348.63,
-   "qty": 54
+   "price": 281.29,
+   "aimed": 281.22,
+   "qty": 68
   },
   {
-   "time": "09:41",
-   "symbol": "CB",
+   "time": "09:45",
+   "symbol": "CEG",
    "event": "entry filled",
-   "price": 349.7,
-   "qty": 54,
-   "stop": 349.1,
-   "aimed": 348.63,
-   "slippage_pct": 0.3069
+   "price": 281.63,
+   "qty": 68,
+   "stop": 280.47,
+   "aimed": 281.22,
+   "slippage_pct": 0.1458
   },
   {
-   "time": "09:54",
-   "symbol": "CMS",
+   "time": "09:48",
+   "symbol": "XOM",
    "event": "entry order buy market",
-   "price": 68.42,
-   "aimed": 68.41,
-   "qty": 279
+   "price": 155.0,
+   "aimed": 154.97,
+   "qty": 123
   },
   {
-   "time": "09:54",
-   "symbol": "CMS",
+   "time": "09:48",
+   "symbol": "XOM",
    "event": "entry filled",
-   "price": 68.429033,
-   "qty": 279,
-   "stop": 68.32,
-   "aimed": 68.41,
-   "slippage_pct": 0.0278
+   "price": 155.036423,
+   "qty": 123,
+   "stop": 154.69,
+   "aimed": 154.97,
+   "slippage_pct": 0.0429
   },
   {
-   "time": "09:56",
-   "symbol": "VRT",
+   "time": "10:01",
+   "symbol": "TWLO",
    "event": "entry order buy market",
-   "price": 194.14,
-   "aimed": 193.91,
-   "qty": 98
-  },
-  {
-   "time": "09:56",
-   "symbol": "VRT",
-   "event": "entry filled",
-   "price": 194.29,
-   "qty": 98,
-   "stop": 193.13,
-   "aimed": 193.91,
-   "slippage_pct": 0.196
-  },
-  {
-   "time": "09:58",
-   "symbol": "CMS",
-   "event": "stop moved to breakeven",
-   "price": 68.57,
-   "stop": 68.43
-  },
-  {
-   "time": "10:03",
-   "symbol": "LEN",
-   "event": "entry order buy market",
-   "price": 67.27,
-   "aimed": 67.15,
-   "qty": 283
-  },
-  {
-   "time": "10:03",
-   "symbol": "LEN",
-   "event": "entry filled",
-   "price": 67.216325,
-   "qty": 283,
-   "stop": 66.93,
-   "aimed": 67.15,
-   "slippage_pct": 0.0988
-  },
-  {
-   "time": "12:04",
-   "symbol": "SHW",
-   "event": "entry order buy market",
-   "price": 333.56,
-   "aimed": 333.53,
-   "qty": 56
-  },
-  {
-   "time": "12:04",
-   "symbol": "SHW",
-   "event": "entry filled",
-   "price": 333.61,
-   "qty": 56,
-   "stop": 332.72,
-   "aimed": 333.53,
-   "slippage_pct": 0.024
-  },
-  {
-   "time": "12:58",
-   "symbol": "SHW",
-   "event": "stop moved to breakeven",
-   "price": 334.58,
-   "stop": 333.61
-  },
-  {
-   "time": "13:12",
-   "symbol": "LOW",
-   "event": "entry order buy market",
-   "price": 215.08,
-   "aimed": 215.01,
-   "qty": 88
-  },
-  {
-   "time": "13:12",
-   "symbol": "LOW",
-   "event": "entry filled",
-   "price": 215.17,
-   "qty": 88,
-   "stop": 214.63,
-   "aimed": 215.01,
-   "slippage_pct": 0.0744
-  },
-  {
-   "time": "15:55",
-   "symbol": "DASH",
-   "event": "closed at end of day",
-   "qty": 120
-  },
-  {
-   "time": "15:55",
-   "symbol": "FTNT",
-   "event": "closed at end of day",
+   "price": 173.52,
+   "aimed": 173.24,
    "qty": 110
   },
   {
-   "time": "15:55",
-   "symbol": "GILD",
-   "event": "closed at end of day",
-   "qty": 112
+   "time": "10:01",
+   "symbol": "TWLO",
+   "event": "entry filled",
+   "price": 173.74,
+   "qty": 110,
+   "stop": 172.88,
+   "aimed": 173.24,
+   "slippage_pct": 0.2886
+  },
+  {
+   "time": "10:01",
+   "symbol": "TWLO",
+   "event": "stopped out at market",
+   "qty": 110,
+   "stop": 172.88
+  },
+  {
+   "time": "11:13",
+   "symbol": "PEG",
+   "event": "entry order buy market",
+   "price": 73.58,
+   "aimed": 73.58,
+   "qty": 261
+  },
+  {
+   "time": "11:13",
+   "symbol": "PEG",
+   "event": "entry filled",
+   "price": 73.59,
+   "qty": 261,
+   "stop": 73.45,
+   "aimed": 73.58,
+   "slippage_pct": 0.0136
+  },
+  {
+   "time": "12:18",
+   "symbol": "HLT",
+   "event": "entry order buy market",
+   "price": 353.05,
+   "aimed": 353.0,
+   "qty": 54
+  },
+  {
+   "time": "12:18",
+   "symbol": "HLT",
+   "event": "entry filled",
+   "price": 353.09,
+   "qty": 54,
+   "stop": 352.41,
+   "aimed": 353.0,
+   "slippage_pct": 0.0255
   },
   {
    "time": "15:55",
-   "symbol": "ITW",
+   "symbol": "GM",
    "event": "closed at end of day",
-   "qty": 73
+   "qty": 227
   },
   {
    "time": "15:55",
-   "symbol": "KEY",
+   "symbol": "MSI",
    "event": "closed at end of day",
-   "qty": 1110
-  },
-  {
-   "time": "15:55",
-   "symbol": "L",
-   "event": "closed at end of day",
-   "qty": 25
-  },
-  {
-   "time": "15:55",
-   "symbol": "MRSH",
-   "event": "closed at end of day",
-   "qty": 89
-  },
-  {
-   "time": "15:55",
-   "symbol": "MS",
-   "event": "closed at end of day",
-   "qty": 120
-  },
-  {
-   "time": "15:55",
-   "symbol": "PFG",
-   "event": "closed at end of day",
-   "qty": 184
-  },
-  {
-   "time": "15:55",
-   "symbol": "TEL",
-   "event": "closed at end of day",
-   "qty": 89
-  },
-  {
-   "time": "15:55",
-   "symbol": "TFC",
-   "event": "closed at end of day",
-   "qty": 2
-  },
-  {
-   "time": "15:55",
-   "symbol": "SHW",
-   "event": "closed at end of day",
-   "qty": 56
+   "qty": 34
   }
  ],
  "dry_run": false,
- "equity_at_start": 96038.25
+ "equity_at_start": 96127.07
 }

@@ -10266,3 +10266,50 @@ alpaca.common.exceptions.APIError: {"available":"0","code":40310000,"existing_qt
 2026-12-17 15:55:14 ET  INFO     Flatten: sell TFC x2
 2026-12-17 15:55:32 ET  INFO     Flatten: sell SHW x56
 2026-12-17 15:56:10 ET  INFO     End of day: all day-trade positions closed
+2026-12-21 09:12:29 ET  INFO     ---- Day trader 2026-12-21 phase day (dry_run=False); entries until 15:30, flat at 15:55 ----
+2026-12-21 09:14:24 ET  INFO     Prepared 503 stocks before the open
+2026-12-21 09:35:06 ET  INFO     Stocks in play for 2026-12-21: HONA(l,12.86x), RSG(s,9.99x), ADP(s,9.17x), HLT(l,9.08x), RMD(l,8.29x), CEG(l,5.68x), TPR(l,5.35x), PAYX(s,5.28x), TWLO(l,5.17x), ODFL(l,4.84x), VST(s,4.28x), PEG(l,4.25x), TEL(l,4.0x), TER(s,3.72x), WM(s,3.63x), NWSA(l,3.6x), GOOGL(l,3.36x), DHI(s,3.32x), XOM(l,3.31x), KMB(s,3.1x)
+2026-12-21 09:35:08 ET  INFO     Breakout: buy RMD x79 at market (level 242.30, last 242.30, rank 5, rvol 8.3)
+2026-12-21 09:35:09 ET  INFO     Breakout: sell PAYX x177 at market (level 108.25, last 108.25, rank 8, rvol 5.3)
+2026-12-21 09:35:09 ET  INFO     Breakout with no room: long TEL @ 217.72 (limit full)
+2026-12-21 09:35:09 ET  INFO     Breakout with no room: short KMB @ 102.42 (limit full)
+2026-12-21 09:35:18 ET  INFO     Breakout with no room: long ODFL @ 168.41 (limit full)
+2026-12-21 09:35:46 ET  INFO     Breakout with no room: long TPR @ 124.13 (limit full)
+2026-12-21 09:36:08 ET  INFO     Entry filled: long RMD x79 @ 242.99 -> stop 242.38
+2026-12-21 09:36:08 ET  WARNING  Stop for RMD x79 @ 242.38 rejected (1 so far): {"code":42210000,"market_price":"241.65","message":"stop price must be less than current price","stop_price":"242.38"}
+2026-12-21 09:36:08 ET  INFO     Stopped out: RMD x79 at market (price already past the stop 242.38)
+2026-12-21 09:36:15 ET  INFO     Entry filled: short PAYX x177 @ 108.15 -> stop 108.44
+2026-12-21 09:36:15 ET  INFO     Breakout with no room: long NWSA @ 26.05 (limit full)
+2026-12-21 09:36:41 ET  INFO     Breakout with no room: long HONA @ 172.27 (limit full)
+2026-12-21 09:37:21 ET  INFO     Breakeven: short PAYX reached 107.86 (+1R); stop moved to 108.15
+2026-12-21 09:37:21 ET  INFO     Breakout: sell WM x81 at market (level 234.99, last 234.62, rank 15, rvol 3.6)
+2026-12-21 09:37:49 ET  INFO     Entry filled: short WM x32 @ 234.69 -> stop 235.09
+2026-12-21 09:37:49 ET  WARNING  Stop for WM x32 @ 235.09 rejected (1 so far): {"code":40310000,"existing_order_id":"727f3148-41e7-4e61-8c8e-594a5f2eb0d6","message":"potential wash trade detected. use complex orders","reject_reason":"opposite side market/stop order exists"}
+2026-12-21 09:38:03 ET  INFO     Entry filled: short WM x46 @ 234.72 -> stop 235.12
+2026-12-21 09:38:39 ET  INFO     Entry filled: short WM x77 @ 234.74 -> stop 235.14
+2026-12-21 09:38:45 ET  WARNING  Could not protect WM, will try again: {"code":42210000,"message":"order is already in \"filled\" state"}
+2026-12-21 09:38:49 ET  INFO     Entry filled: short WM x81 @ 234.74 -> stop 235.15
+2026-12-21 09:38:49 ET  INFO     Stopped out: WM x81 at market (price already past the stop 235.15)
+2026-12-21 09:39:34 ET  INFO     Breakout: sell DHI x148 at market (level 129.78, last 129.71, rank 18, rvol 3.3)
+2026-12-21 09:39:40 ET  INFO     Entry filled: short DHI x148 @ 129.51 -> stop 129.94
+2026-12-21 09:39:53 ET  INFO     Breakout with no room: short TER @ 239.81 (limit full)
+2026-12-21 09:40:04 ET  INFO     Breakout with no room: short RSG @ 239.95 (limit full)
+2026-12-21 09:40:11 ET  INFO     Breakout with no room: short ADP @ 307.73 (limit full)
+2026-12-21 09:45:36 ET  INFO     Breakout: buy CEG x68 at market (level 281.22, last 281.29, rank 6, rvol 5.7)
+2026-12-21 09:45:43 ET  INFO     Entry filled: long CEG x68 @ 281.63 -> stop 280.47
+2026-12-21 09:48:50 ET  INFO     Breakout: buy XOM x123 at market (level 154.97, last 155.00, rank 19, rvol 3.3)
+2026-12-21 09:48:53 ET  INFO     Entry filled: long XOM x115 @ 155.04 -> stop 154.69
+2026-12-21 09:48:56 ET  INFO     Entry filled: long XOM x123 @ 155.04 -> stop 154.69
+2026-12-21 09:48:56 ET  INFO     Stop added: XOM x8 @ 154.69
+2026-12-21 10:01:31 ET  INFO     Breakout: buy TWLO x110 at market (level 173.24, last 173.52, rank 9, rvol 5.2)
+2026-12-21 10:01:35 ET  INFO     Entry filled: long TWLO x110 @ 173.74 -> stop 172.88
+2026-12-21 10:01:35 ET  WARNING  Stop for TWLO x110 @ 172.88 rejected (1 so far): {"code":42210000,"market_price":"172.69","message":"stop price must be less than current price","stop_price":"172.88"}
+2026-12-21 10:01:35 ET  INFO     Stopped out: TWLO x110 at market (price already past the stop 172.88)
+2026-12-21 11:13:06 ET  INFO     Breakout: buy PEG x261 at market (level 73.58, last 73.58, rank 12, rvol 4.2)
+2026-12-21 11:13:09 ET  INFO     Entry filled: long PEG x261 @ 73.59 -> stop 73.45
+2026-12-21 12:18:22 ET  INFO     Breakout: buy HLT x54 at market (level 353.00, last 353.05, rank 4, rvol 9.1)
+2026-12-21 12:18:25 ET  INFO     Entry filled: long HLT x54 @ 353.09 -> stop 352.41
+2026-12-21 15:00:29 ET  INFO     ---- Day trader 2026-12-21 phase close (dry_run=False); entries until 15:30, flat at 15:55 ----
+2026-12-21 15:55:20 ET  INFO     Flatten: sell GM x227
+2026-12-21 15:55:20 ET  INFO     Flatten: sell MSI x34
+2026-12-21 15:55:43 ET  INFO     End of day: all day-trade positions closed
