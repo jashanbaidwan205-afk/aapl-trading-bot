@@ -12347,3 +12347,38 @@ alpaca.common.exceptions.APIError: {"code":42210000,"market_price":"84.16","mess
 2026-12-18 15:55:19 ET  INFO     Flatten: sell MSI x0.3353
 2026-12-18 15:55:23 ET  INFO     End of day: all day-trade positions closed
 2026-12-18 15:55:23 ET  INFO     Account at the close: $926.27 (started the day at $928.16)
+2026-12-21 09:12:31 ET  INFO     ---- Day trader 2026-12-21 phase day (dry_run=False); entries until 15:30, flat at 15:55 ----
+2026-12-21 09:13:55 ET  INFO     Prepared 503 stocks before the open
+2026-12-21 09:35:06 ET  INFO     Stocks in play for 2026-12-21: HONA(l,12.86x), RSG(s,9.99x), ADP(s,9.17x), HLT(l,9.08x), RMD(l,8.29x), CEG(l,5.68x), TPR(l,5.35x), PAYX(s,5.28x), TWLO(l,5.17x), GM(l,5.0x), ODFL(l,4.84x), VST(s,4.28x), PEG(l,4.25x), TEL(l,4.0x), TER(s,3.72x), WM(s,3.63x), NWSA(l,3.6x), GOOGL(l,3.36x), DHI(s,3.32x), XOM(l,3.31x)
+2026-12-21 09:35:10 ET  INFO     Breakout: buy RMD x0.7645 at market (level 242.30, last 242.30, rank 5, rvol 8.3)
+2026-12-21 09:35:11 ET  INFO     Breakout: buy TEL x0.8508 at market (level 217.72, last 217.72, rank 14, rvol 4.0)
+2026-12-21 09:35:15 ET  INFO     Entry filled: long RMD x0.7645 @ 242.72 -> stop 242.11
+2026-12-21 09:35:15 ET  WARNING  Stop for RMD x0.7645 @ 242.11 rejected (1 so far): {"code":42210000,"market_price":"241.64","message":"stop price must be less than current price","stop_price":"242.11"}
+2026-12-21 09:35:15 ET  INFO     Stopped out: RMD x0.7645 at market (price already past the stop 242.11)
+2026-12-21 09:35:15 ET  INFO     Entry filled: long TEL x0.8508 @ 217.87 -> stop 217.21
+2026-12-21 09:35:16 ET  WARNING  Stop for TEL x0.8508 @ 217.21 rejected (1 so far): {"code":42210000,"market_price":"216.94","message":"stop price must be less than current price","stop_price":"217.21"}
+2026-12-21 09:35:17 ET  INFO     Stopped out: TEL x0.8508 at market (price already past the stop 217.21)
+2026-12-21 09:35:17 ET  INFO     Breakout with no room: long ODFL @ 168.41 (limit full)
+2026-12-21 09:35:47 ET  INFO     Breakout: buy TPR x1.4905 at market (level 124.10, last 124.13, rank 7, rvol 5.3)
+2026-12-21 09:36:15 ET  INFO     Breakout: buy NWSA x7.1038 at market (level 25.99, last 26.05, rank 17, rvol 3.6)
+2026-12-21 09:36:25 ET  INFO     Entry filled: long TPR x1.4905 @ 124.58 -> stop 124.14
+2026-12-21 09:36:25 ET  WARNING  Stop for TPR x1.4905 @ 124.14 rejected (1 so far): {"code":42210000,"market_price":"124.01","message":"stop price must be less than current price","stop_price":"124.14"}
+2026-12-21 09:36:25 ET  INFO     Stopped out: TPR x1.4905 at market (price already past the stop 124.14)
+2026-12-21 09:36:41 ET  INFO     Breakout with no room: long HONA @ 172.27 (limit full)
+2026-12-21 09:37:17 ET  INFO     Entry filled: long NWSA x7.1038 @ 26.07 -> stop 26.01
+2026-12-21 09:39:14 ET  INFO     Breakeven: long NWSA reached 26.13 (+1R); stop moved to 26.07
+2026-12-21 09:45:38 ET  INFO     Breakout: buy CEG x0.6577 at market (level 281.22, last 281.29, rank 6, rvol 5.7)
+2026-12-21 09:45:42 ET  INFO     Entry filled: long CEG x0.6577 @ 281.51 -> stop 280.34
+2026-12-21 09:48:48 ET  INFO     Breakout: buy XOM x1.1926 at market (level 154.97, last 155.00, rank 20, rvol 3.3)
+2026-12-21 09:48:51 ET  INFO     Entry filled: long XOM x1.1926 @ 155.02 -> stop 154.67
+2026-12-21 09:59:55 ET  INFO     Breakout with no room: long GM @ 87.78 (limit full)
+2026-12-21 10:01:31 ET  INFO     Breakout with no room: long TWLO @ 173.52 (limit full)
+2026-12-21 10:03:03 ET  INFO     Breakeven: long XOM reached 155.37 (+1R); stop moved to 155.02
+2026-12-21 11:13:08 ET  INFO     Breakout: buy PEG x2.5107 at market (level 73.58, last 73.58, rank 13, rvol 4.2)
+2026-12-21 11:13:11 ET  INFO     Entry filled: long PEG x2.5107 @ 73.59 -> stop 73.45
+2026-12-21 12:18:24 ET  INFO     Breakout: buy HLT x0.5232 at market (level 353.00, last 353.05, rank 4, rvol 9.1)
+2026-12-21 12:18:27 ET  INFO     Entry filled: long HLT x0.5232 @ 353.07 -> stop 352.40
+2026-12-21 15:00:29 ET  INFO     ---- Day trader 2026-12-21 phase close (dry_run=False); entries until 15:30, flat at 15:55 ----
+2026-12-21 15:55:06 ET  INFO     Flatten: sell XOM x1.1926
+2026-12-21 15:55:20 ET  INFO     End of day: all day-trade positions closed
+2026-12-21 15:55:20 ET  INFO     Account at the close: $924.13 (started the day at $926.24)
