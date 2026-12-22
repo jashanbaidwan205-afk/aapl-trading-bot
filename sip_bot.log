@@ -10313,3 +10313,61 @@ alpaca.common.exceptions.APIError: {"available":"0","code":40310000,"existing_qt
 2026-12-21 15:55:20 ET  INFO     Flatten: sell GM x227
 2026-12-21 15:55:20 ET  INFO     Flatten: sell MSI x34
 2026-12-21 15:55:43 ET  INFO     End of day: all day-trade positions closed
+2026-12-22 09:12:32 ET  INFO     ---- Day trader 2026-12-22 phase day (dry_run=False); entries until 15:30, flat at 15:55 ----
+2026-12-22 09:14:12 ET  INFO     Prepared 502 stocks before the open
+2026-12-22 09:35:07 ET  INFO     Stocks in play for 2026-12-22: PAYX(s,20.93x), AEP(l,7.36x), DD(s,6.19x), GILD(l,6.15x), CRH(s,5.97x), WDAY(s,5.55x), DHR(l,5.33x), VMRK(s,5.07x), ES(s,4.88x), MPC(s,4.82x), BSX(l,4.45x), LITE(s,4.39x), HCA(l,4.13x), PSX(s,3.16x), COHR(s,3.06x), TEL(s,2.88x), FISV(s,2.7x), FANG(s,2.67x), TT(s,2.67x), KEYS(s,2.66x)
+2026-12-22 09:35:12 ET  INFO     Breakout: sell WDAY x116 at market (level 165.57, last 165.57, rank 6, rvol 5.5)
+2026-12-22 09:35:13 ET  INFO     Breakout: sell PSX x77 at market (level 250.54, last 250.54, rank 14, rvol 3.2)
+2026-12-22 09:35:13 ET  INFO     Breakout with no room: short TEL @ 215.68 (limit full)
+2026-12-22 09:35:13 ET  INFO     Breakout with no room: short TT @ 392.75 (limit full)
+2026-12-22 09:35:16 ET  INFO     Breakout with no room: short COHR @ 247.17 (limit full)
+2026-12-22 09:35:36 ET  INFO     Breakout with no room: short KEYS @ 318.27 (limit full)
+2026-12-22 09:35:39 ET  INFO     Entry filled: short WDAY x70 @ 165.25 -> stop 165.86
+2026-12-22 09:35:39 ET  WARNING  Stop for WDAY x70 @ 165.86 rejected (1 so far): {"code":40310000,"existing_order_id":"f9c2c577-68b4-4f04-a00f-f975961e39c1","message":"potential wash trade detected. use complex orders","reject_reason":"opposite side market/stop order exists"}
+2026-12-22 09:35:43 ET  INFO     Entry filled: short PSX x77 @ 249.74 -> stop 250.44
+2026-12-22 09:35:43 ET  WARNING  Stop for PSX x77 @ 250.44 rejected (1 so far): {"code":42210000,"market_price":"250.69","message":"stop price must be greater than current price","stop_price":"250.44"}
+2026-12-22 09:35:43 ET  INFO     Stopped out: PSX x77 at market (price already past the stop 250.44)
+2026-12-22 09:35:51 ET  INFO     Entry filled: short WDAY x116 @ 165.29 -> stop 165.90
+2026-12-22 09:35:51 ET  INFO     Stopped out: WDAY x116 at market (price already past the stop 165.90)
+2026-12-22 09:36:02 ET  INFO     Breakout with no room: short FISV @ 48.96 (limit full)
+2026-12-22 09:36:09 ET  INFO     Breakout: buy AEP x153 at market (level 125.32, last 125.34, rank 2, rvol 7.4)
+2026-12-22 09:36:27 ET  INFO     Entry filled: long AEP x153 @ 125.19 -> stop 124.93
+2026-12-22 09:36:34 ET  INFO     Breakout: sell CRH x224 at market (level 86.37, last 86.04, rank 5, rvol 6.0)
+2026-12-22 09:36:47 ET  INFO     Entry filled: short CRH x97 @ 85.97 -> stop 86.30
+2026-12-22 09:36:47 ET  WARNING  Stop for CRH x97 @ 86.30 rejected (1 so far): {"code":40310000,"existing_order_id":"9ec8a389-13f9-4cf3-976d-91a86f6a131e","message":"potential wash trade detected. use complex orders","reject_reason":"opposite side market/stop order exists"}
+2026-12-22 09:36:48 ET  INFO     Breakout: sell PAYX x173 at market (level 111.08, last 110.98, rank 1, rvol 20.9)
+2026-12-22 09:36:58 ET  INFO     Entry filled: short CRH x224 @ 85.97 -> stop 86.30
+2026-12-22 09:36:58 ET  INFO     Stopped out: CRH x224 at market (price already past the stop 86.30)
+2026-12-22 09:36:58 ET  INFO     Breakout with no room: short VMRK @ 66.56 (limit full)
+2026-12-22 09:37:02 ET  INFO     Entry filled: short PAYX x173 @ 110.81 -> stop 111.11
+2026-12-22 09:37:02 ET  WARNING  Stop for PAYX x173 @ 111.11 rejected (1 so far): {"code":42210000,"market_price":"111.4","message":"stop price must be greater than current price","stop_price":"111.11"}
+2026-12-22 09:37:02 ET  INFO     Stopped out: PAYX x173 at market (price already past the stop 111.11)
+2026-12-22 09:37:09 ET  INFO     Breakout: sell MPC x52 at market (level 365.04, last 363.40, rank 10, rvol 4.8)
+2026-12-22 09:37:16 ET  INFO     Entry filled: short MPC x52 @ 363.00 -> stop 364.20
+2026-12-22 09:42:00 ET  INFO     Breakout: sell DD x127 at market (level 151.07, last 150.47, rank 3, rvol 6.2)
+2026-12-22 09:42:03 ET  INFO     Entry filled: short DD x112 @ 149.89 -> stop 150.32
+2026-12-22 09:42:03 ET  WARNING  Stop for DD x112 @ 150.32 rejected (1 so far): {"code":42210000,"market_price":"150.82","message":"stop price must be greater than current price","stop_price":"150.32"}
+2026-12-22 09:42:03 ET  WARNING  Could not protect DD, will try again: {"code":42210000,"message":"order is already in \"filled\" state"}
+2026-12-22 09:42:07 ET  INFO     Entry filled: short DD x127 @ 149.89 -> stop 150.32
+2026-12-22 09:42:07 ET  INFO     Stopped out: DD x127 at market (price already past the stop 150.32)
+2026-12-22 10:03:59 ET  INFO     Breakout: sell LITE x30 at market (level 628.26, last 627.77, rank 12, rvol 4.4)
+2026-12-22 10:04:02 ET  INFO     Entry filled: short LITE x30 @ 627.84 -> stop 632.02
+2026-12-22 10:07:18 ET  INFO     Breakeven: short LITE reached 623.66 (+1R); stop moved to 627.84
+2026-12-22 10:13:16 ET  INFO     Breakout: sell ES x280 at market (level 68.51, last 68.49, rank 9, rvol 4.9)
+2026-12-22 10:13:19 ET  INFO     Entry filled: short ES x280 @ 68.53 -> stop 68.64
+2026-12-22 10:18:49 ET  INFO     Breakeven: short ES reached 68.42 (+1R); stop moved to 68.53
+2026-12-22 12:08:39 ET  INFO     Breakout: sell FANG x110 at market (level 173.63, last 173.59, rank 18, rvol 2.7)
+2026-12-22 12:08:42 ET  INFO     Entry filled: short FANG x109 @ 173.54 -> stop 174.03
+2026-12-22 12:08:45 ET  INFO     Entry filled: short FANG x110 @ 173.54 -> stop 174.03
+2026-12-22 12:08:45 ET  INFO     Stop added: FANG x1 @ 174.03
+2026-12-22 13:11:26 ET  INFO     Breakeven: short FANG reached 173.05 (+1R); stop moved to 173.54
+2026-12-22 13:11:26 ET  INFO     Breakeven: short FANG reached 173.05 (+1R); stop moved to 173.54
+2026-12-22 13:16:05 ET  INFO     Breakout: buy HCA x38 at market (level 500.36, last 500.38, rank 13, rvol 4.1)
+2026-12-22 13:16:08 ET  INFO     Entry filled: long HCA x21 @ 500.55 -> stop 499.27
+2026-12-22 13:16:08 ET  WARNING  Stop for HCA x21 @ 499.27 rejected (1 so far): {"code":40310000,"existing_order_id":"5d8c7f86-c40d-48ee-9fd3-c36cc025e097","message":"potential wash trade detected. use complex orders","reject_reason":"opposite side market/stop order exists"}
+2026-12-22 13:16:12 ET  INFO     Entry filled: long HCA x38 @ 500.55 -> stop 499.27
+2026-12-22 13:18:43 ET  INFO     Breakout with no room: long GILD @ 162.69 (limit full)
+2026-12-22 13:46:31 ET  INFO     Breakeven: long HCA reached 501.83 (+1R); stop moved to 500.55
+2026-12-22 15:00:38 ET  INFO     ---- Day trader 2026-12-22 phase close (dry_run=False); entries until 15:30, flat at 15:55 ----
+2026-12-22 15:55:20 ET  INFO     Flatten: sell HCA x38
+2026-12-22 15:55:51 ET  INFO     End of day: all day-trade positions closed
