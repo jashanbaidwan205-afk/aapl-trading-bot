@@ -12382,3 +12382,17 @@ alpaca.common.exceptions.APIError: {"code":42210000,"market_price":"84.16","mess
 2026-12-21 15:55:06 ET  INFO     Flatten: sell XOM x1.1926
 2026-12-21 15:55:20 ET  INFO     End of day: all day-trade positions closed
 2026-12-21 15:55:20 ET  INFO     Account at the close: $924.13 (started the day at $926.24)
+2026-12-22 09:12:33 ET  INFO     ---- Day trader 2026-12-22 phase day (dry_run=False); entries until 15:30, flat at 15:55 ----
+2026-12-22 09:14:32 ET  INFO     Prepared 503 stocks before the open
+2026-12-22 09:35:07 ET  INFO     Stocks in play for 2026-12-22: PAYX(s,20.93x), AEP(l,7.36x), DD(s,6.19x), GILD(l,6.15x), CRH(s,5.97x), WDAY(s,5.55x), DHR(l,5.33x), VMRK(s,5.07x), ES(s,4.88x), MPC(s,4.82x), BSX(l,4.45x), LITE(s,4.39x), HCA(l,4.13x), PSX(s,3.16x), COHR(s,3.06x), TEL(s,2.88x), FISV(s,2.7x), FANG(s,2.67x), TT(s,2.67x), KEYS(s,2.66x)
+2026-12-22 09:36:09 ET  INFO     Breakout: buy AEP x1.4744 at market (level 125.32, last 125.34, rank 2, rvol 7.4)
+2026-12-22 09:36:26 ET  INFO     Entry filled: long AEP x1.4744 @ 125.19 -> stop 124.93
+2026-12-22 13:16:05 ET  INFO     Breakout: buy HCA x0.3691 at market (level 500.36, last 500.38, rank 13, rvol 4.1)
+2026-12-22 13:16:08 ET  INFO     Entry filled: long HCA x0.3691 @ 500.48 -> stop 499.20
+2026-12-22 13:18:43 ET  INFO     Breakout: buy GILD x1.1355 at market (level 162.61, last 162.69, rank 4, rvol 6.2)
+2026-12-22 13:18:46 ET  INFO     Entry filled: long GILD x1.1355 @ 162.74 -> stop 162.34
+2026-12-22 13:46:31 ET  INFO     Breakeven: long HCA reached 501.77 (+1R); stop moved to 500.48
+2026-12-22 15:00:51 ET  INFO     ---- Day trader 2026-12-22 phase close (dry_run=False); entries until 15:30, flat at 15:55 ----
+2026-12-22 15:55:13 ET  INFO     Flatten: sell HCA x0.3691
+2026-12-22 15:55:17 ET  INFO     End of day: all day-trade positions closed
+2026-12-22 15:55:17 ET  INFO     Account at the close: $925.88 (started the day at $924.08)
