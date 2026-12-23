@@ -10371,3 +10371,37 @@ alpaca.common.exceptions.APIError: {"available":"0","code":40310000,"existing_qt
 2026-12-22 15:00:38 ET  INFO     ---- Day trader 2026-12-22 phase close (dry_run=False); entries until 15:30, flat at 15:55 ----
 2026-12-22 15:55:20 ET  INFO     Flatten: sell HCA x38
 2026-12-22 15:55:51 ET  INFO     End of day: all day-trade positions closed
+2026-12-23 09:12:31 ET  INFO     ---- Day trader 2026-12-23 phase day (dry_run=False); entries until 15:30, flat at 15:55 ----
+2026-12-23 09:12:47 ET  INFO     Prepared 1 stocks before the open
+2026-12-23 09:35:07 ET  ERROR    Day trader failed: 'timestamp'
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexes/base.py", line 3816, in get_loc
+    return self._engine.get_loc(casted_key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pandas/_libs/index.pyx", line 172, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/index.pyx", line 201, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7726, in pandas._libs.hashtable.PyObjectHashTable.get_item
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7734, in pandas._libs.hashtable.PyObjectHashTable.get_item
+KeyError: 'timestamp'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/work/aapl-trading-bot/aapl-trading-bot/sip_bot.py", line 792, in main
+    run(a.phase, a.dry_run or config.SIP_DRY_RUN, a.day, a.minutes)
+  File "/home/runner/work/aapl-trading-bot/aapl-trading-bot/sip_bot.py", line 742, in run
+    plan["picks"] = build_picks(broker, day, held | crossover_orders, prepared)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/aapl-trading-bot/aapl-trading-bot/sip_bot.py", line 686, in build_picks
+    today = opening_bars(list(stats.index), d0 + timedelta(hours=9, minutes=30), d0 + timedelta(hours=9, minutes=36))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/aapl-trading-bot/aapl-trading-bot/sip_bot.py", line 273, in opening_bars
+    ts = pd.to_datetime(bars["timestamp"], utc=True).dt.tz_convert(NY)
+                        ~~~~^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/frame.py", line 4330, in __getitem__
+    indexer = self.columns.get_loc(key)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexes/base.py", line 3823, in get_loc
+    raise KeyError(key) from err
+KeyError: 'timestamp'
+2026-12-23 09:35:38 ET  INFO     ---- Day trader 2026-12-23 phase close (dry_run=False); entries until 15:30, flat at 15:55 ----
