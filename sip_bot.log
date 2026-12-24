@@ -10405,3 +10405,19 @@ Traceback (most recent call last):
     raise KeyError(key) from err
 KeyError: 'timestamp'
 2026-12-23 09:35:38 ET  INFO     ---- Day trader 2026-12-23 phase close (dry_run=False); entries until 15:30, flat at 15:55 ----
+2026-12-24 09:12:27 ET  INFO     ---- Day trader 2026-12-24 phase day (dry_run=False); entries until 12:45, flat at 12:55 ----
+2026-12-24 09:14:39 ET  INFO     Prepared 503 stocks before the open
+2026-12-24 09:35:06 ET  INFO     Stocks in play for 2026-12-24: ADM(l,35.06x), APO(s,6.72x), SCHW(s,3.3x), SOLV(l,2.6x), HOOD(s,2.38x)
+2026-12-24 09:35:09 ET  INFO     Breakout: sell SCHW x201 at market (level 95.40, last 95.40, rank 3, rvol 3.3)
+2026-12-24 09:35:10 ET  INFO     Breakout: buy SOLV x215 at market (level 89.28, last 89.28, rank 4, rvol 2.6)
+2026-12-24 09:35:19 ET  INFO     Entry filled: short SCHW x187 @ 95.38 -> stop 95.60
+2026-12-24 09:35:19 ET  WARNING  Stop for SCHW x187 @ 95.60 rejected (1 so far): {"code":40310000,"existing_order_id":"2cd07ac4-d00f-47a1-84bc-df58dc1fb74f","message":"potential wash trade detected. use complex orders","reject_reason":"opposite side market/stop order exists"}
+2026-12-24 09:35:19 ET  INFO     Entry filled: long SOLV x215 @ 89.89 -> stop 89.67
+2026-12-24 09:35:19 ET  WARNING  Stop for SOLV x215 @ 89.67 rejected (1 so far): {"code":42210000,"market_price":"89.22","message":"stop price must be less than current price","stop_price":"89.67"}
+2026-12-24 09:35:19 ET  INFO     Stopped out: SOLV x215 at market (price already past the stop 89.67)
+2026-12-24 09:35:23 ET  INFO     Entry filled: short SCHW x190 @ 95.38 -> stop 95.60
+2026-12-24 09:35:27 ET  INFO     Entry filled: short SCHW x201 @ 95.38 -> stop 95.60
+2026-12-24 09:39:41 ET  INFO     Breakout: sell HOOD x253 at market (level 75.88, last 75.83, rank 5, rvol 2.4)
+2026-12-24 09:39:44 ET  INFO     Entry filled: short HOOD x253 @ 75.82 -> stop 76.18
+2026-12-24 12:50:32 ET  INFO     ---- Day trader 2026-12-24 phase close (dry_run=False); entries until 12:45, flat at 12:55 ----
+2026-12-24 12:55:15 ET  INFO     End of day: all day-trade positions closed

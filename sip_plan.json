@@ -1,6 +1,141 @@
 {
- "date": "2026-12-23",
- "picks": [],
- "events": [],
- "dry_run": false
+ "date": "2026-12-24",
+ "picks": [
+  {
+   "symbol": "ADM",
+   "rvol": 35.06,
+   "side": "long",
+   "level": 62.22,
+   "atr": 1.3464,
+   "stop_dist": 0.1346,
+   "first_open": 61.41,
+   "first_close": 61.82,
+   "rank": 1,
+   "state": "no breakout"
+  },
+  {
+   "symbol": "APO",
+   "rvol": 6.72,
+   "side": "short",
+   "level": 115.78,
+   "atr": 3.8693,
+   "stop_dist": 0.3869,
+   "first_open": 116.07,
+   "first_close": 115.785,
+   "rank": 2,
+   "state": "no breakout"
+  },
+  {
+   "symbol": "SCHW",
+   "rvol": 3.3,
+   "side": "short",
+   "level": 95.4,
+   "atr": 2.195,
+   "stop_dist": 0.2195,
+   "first_open": 96.0,
+   "first_close": 95.4,
+   "rank": 3,
+   "state": "entered",
+   "detect_price": 95.4,
+   "notional": 19175.4,
+   "detect_time": "09:35",
+   "stop_rejects": 2
+  },
+  {
+   "symbol": "SOLV",
+   "rvol": 2.6,
+   "side": "long",
+   "level": 89.28,
+   "atr": 2.157,
+   "stop_dist": 0.2157,
+   "first_open": 89.08,
+   "first_close": 89.28,
+   "rank": 4,
+   "state": "entered",
+   "detect_price": 89.28,
+   "notional": 19195.2,
+   "detect_time": "09:35",
+   "stop_rejects": 1
+  },
+  {
+   "symbol": "HOOD",
+   "rvol": 2.38,
+   "side": "short",
+   "level": 75.88,
+   "atr": 3.6189,
+   "stop_dist": 0.3619,
+   "first_open": 79.06,
+   "first_close": 76.26,
+   "rank": 5,
+   "state": "entered",
+   "detect_price": 75.83,
+   "notional": 19184.989999999998,
+   "detect_time": "09:39"
+  }
+ ],
+ "events": [
+  {
+   "time": "09:35",
+   "symbol": "SCHW",
+   "event": "entry order sell market",
+   "price": 95.4,
+   "aimed": 95.4,
+   "qty": 201
+  },
+  {
+   "time": "09:35",
+   "symbol": "SOLV",
+   "event": "entry order buy market",
+   "price": 89.28,
+   "aimed": 89.28,
+   "qty": 215
+  },
+  {
+   "time": "09:35",
+   "symbol": "SCHW",
+   "event": "entry filled",
+   "price": 95.380149,
+   "qty": 201,
+   "stop": 95.6,
+   "aimed": 95.4,
+   "slippage_pct": 0.0208
+  },
+  {
+   "time": "09:35",
+   "symbol": "SOLV",
+   "event": "entry filled",
+   "price": 89.89,
+   "qty": 215,
+   "stop": 89.67,
+   "aimed": 89.28,
+   "slippage_pct": 0.6832
+  },
+  {
+   "time": "09:35",
+   "symbol": "SOLV",
+   "event": "stopped out at market",
+   "qty": 215,
+   "stop": 89.67
+  },
+  {
+   "time": "09:39",
+   "symbol": "HOOD",
+   "event": "entry order sell market",
+   "price": 75.83,
+   "aimed": 75.88,
+   "qty": 253
+  },
+  {
+   "time": "09:39",
+   "symbol": "HOOD",
+   "event": "entry filled",
+   "price": 75.82,
+   "qty": 253,
+   "stop": 76.18,
+   "aimed": 75.88,
+   "slippage_pct": 0.0791
+  }
+ ],
+ "dry_run": false,
+ "equity_at_start": 96161.16
 }
