@@ -12430,3 +12430,15 @@ Traceback (most recent call last):
     raise KeyError(key) from err
 KeyError: 'timestamp'
 2026-12-23 09:35:33 ET  INFO     ---- Day trader 2026-12-23 phase close (dry_run=False); entries until 15:30, flat at 15:55 ----
+2026-12-24 09:12:32 ET  INFO     ---- Day trader 2026-12-24 phase day (dry_run=False); entries until 12:45, flat at 12:55 ----
+2026-12-24 09:14:24 ET  INFO     Prepared 502 stocks before the open
+2026-12-24 09:35:06 ET  INFO     Stocks in play for 2026-12-24: ADM(l,35.06x), SCHW(s,3.3x), SOLV(l,2.6x), HOOD(s,2.38x)
+2026-12-24 09:35:10 ET  INFO     Breakout: buy SOLV x2.074 at market (level 89.28, last 89.28, rank 3, rvol 2.6)
+2026-12-24 09:35:18 ET  INFO     Entry filled: long SOLV x1 @ 89.89 -> stop 89.67
+2026-12-24 09:35:18 ET  WARNING  Stop for SOLV x1 @ 89.67 rejected (1 so far): {"code":42210000,"market_price":"89.22","message":"stop price must be less than current price","stop_price":"89.67"}
+2026-12-24 09:35:18 ET  WARNING  Could not protect SOLV, will try again: {"code":42210000,"message":"order is already in \"filled\" state"}
+2026-12-24 09:35:22 ET  INFO     Entry filled: long SOLV x2.074 @ 89.89 -> stop 89.67
+2026-12-24 09:35:22 ET  INFO     Stopped out: SOLV x2.074 at market (price already past the stop 89.67)
+2026-12-24 12:50:34 ET  INFO     ---- Day trader 2026-12-24 phase close (dry_run=False); entries until 12:45, flat at 12:55 ----
+2026-12-24 12:55:16 ET  INFO     End of day: all day-trade positions closed
+2026-12-24 12:55:16 ET  INFO     Account at the close: $924.46 (started the day at $925.85)

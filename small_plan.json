@@ -1,6 +1,62 @@
 {
- "date": "2026-12-23",
- "picks": [],
- "events": [],
- "dry_run": false
+ "date": "2026-12-24",
+ "picks": [
+  {
+   "symbol": "ADM",
+   "rvol": 35.06,
+   "side": "long",
+   "level": 62.22,
+   "atr": 1.3464,
+   "stop_dist": 0.1346,
+   "first_open": 61.41,
+   "first_close": 61.82,
+   "rank": 1,
+   "state": "no breakout"
+  },
+  {
+   "symbol": "SOLV",
+   "rvol": 2.6,
+   "side": "long",
+   "level": 89.28,
+   "atr": 2.157,
+   "stop_dist": 0.2157,
+   "first_open": 89.08,
+   "first_close": 89.28,
+   "rank": 3,
+   "state": "entered",
+   "detect_price": 89.28,
+   "notional": 185.16672,
+   "detect_time": "09:35",
+   "stop_rejects": 2
+  }
+ ],
+ "events": [
+  {
+   "time": "09:35",
+   "symbol": "SOLV",
+   "event": "entry order buy market",
+   "price": 89.28,
+   "aimed": 89.28,
+   "qty": 2.074
+  },
+  {
+   "time": "09:35",
+   "symbol": "SOLV",
+   "event": "entry filled",
+   "price": 89.89,
+   "qty": 2.074,
+   "stop": 89.67,
+   "aimed": 89.28,
+   "slippage_pct": 0.6832
+  },
+  {
+   "time": "09:35",
+   "symbol": "SOLV",
+   "event": "stopped out at market",
+   "qty": 2.074,
+   "stop": 89.67
+  }
+ ],
+ "dry_run": false,
+ "equity_at_start": 925.85
 }
