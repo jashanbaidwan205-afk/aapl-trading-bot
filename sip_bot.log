@@ -10421,3 +10421,5 @@ KeyError: 'timestamp'
 2026-12-24 09:39:44 ET  INFO     Entry filled: short HOOD x253 @ 75.82 -> stop 76.18
 2026-12-24 12:50:32 ET  INFO     ---- Day trader 2026-12-24 phase close (dry_run=False); entries until 12:45, flat at 12:55 ----
 2026-12-24 12:55:15 ET  INFO     End of day: all day-trade positions closed
+2026-12-25 09:12:23 ET  INFO     Market is closed today. Nothing to do.
+2026-12-25 09:12:51 ET  INFO     Market is closed today. Nothing to do.
