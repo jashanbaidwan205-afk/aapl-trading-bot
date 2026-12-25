@@ -12442,3 +12442,5 @@ KeyError: 'timestamp'
 2026-12-24 12:50:34 ET  INFO     ---- Day trader 2026-12-24 phase close (dry_run=False); entries until 12:45, flat at 12:55 ----
 2026-12-24 12:55:16 ET  INFO     End of day: all day-trade positions closed
 2026-12-24 12:55:16 ET  INFO     Account at the close: $924.46 (started the day at $925.85)
+2026-12-25 09:12:29 ET  INFO     Market is closed today. Nothing to do.
+2026-12-25 09:12:54 ET  INFO     Market is closed today. Nothing to do.
