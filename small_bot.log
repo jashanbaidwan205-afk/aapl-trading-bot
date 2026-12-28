@@ -12474,3 +12474,21 @@ KeyError: 'timestamp'
 2026-12-25 09:37:47 ET  INFO     Market is closed today. Nothing to do.
 2026-12-25 09:39:11 ET  INFO     Market is closed today. Nothing to do.
 2026-12-25 09:39:51 ET  INFO     Market is closed today. Nothing to do.
+2026-12-28 09:11:03 ET  INFO     ---- Day trader 2026-12-28 phase day (dry_run=False); entries until 15:30, flat at 15:55 ----
+2026-12-28 09:12:16 ET  INFO     Prepared 503 stocks before the open
+2026-12-28 09:35:07 ET  INFO     Stocks in play for 2026-12-28: BAX(l,7.45x), MAR(l,5.57x), TPR(l,5.08x), TGT(l,5.04x), RCL(l,4.87x), HPQ(s,3.0x), CCL(l,2.6x), XYZ(l,2.57x), WELL(l,2.49x), STZ(l,2.4x), MRNA(s,2.36x), HSY(l,2.32x)
+2026-12-28 09:35:11 ET  INFO     Breakout: buy BAX x6.9953 at market (level 26.43, last 26.43, rank 1, rvol 7.5)
+2026-12-28 09:35:13 ET  INFO     Breakout: buy MAR x0.4591 at market (level 402.69, last 402.69, rank 2, rvol 5.6)
+2026-12-28 09:35:13 ET  INFO     Breakout with no room: long HSY @ 176.70 (limit full)
+2026-12-28 09:35:17 ET  INFO     Entry filled: long MAR x0.4591 @ 403.40 -> stop 402.56
+2026-12-28 09:36:03 ET  INFO     Breakout with no room: long TPR @ 131.51 (limit full)
+2026-12-28 09:37:39 ET  INFO     Entry filled: long BAX x6.9953 @ 26.54 -> stop 26.48
+2026-12-28 09:37:39 ET  INFO     Breakout with no room: long WELL @ 267.22 (limit full)
+2026-12-28 10:18:14 ET  INFO     Breakout: buy XYZ x2.4979 at market (level 73.94, last 73.95, rank 8, rvol 2.6)
+2026-12-28 10:18:17 ET  INFO     Entry filled: long XYZ x2.4979 @ 74.00 -> stop 73.77
+2026-12-28 10:34:19 ET  INFO     Breakout: buy RCL x0.6114 at market (level 302.07, last 302.18, rank 5, rvol 4.9)
+2026-12-28 10:34:22 ET  INFO     Entry filled: long RCL x0.6114 @ 302.22 -> stop 301.18
+2026-12-28 10:37:31 ET  INFO     Breakeven: long RCL reached 303.25 (+1R); stop moved to 302.22
+2026-12-28 15:00:51 ET  INFO     ---- Day trader 2026-12-28 phase close (dry_run=False); entries until 15:30, flat at 15:55 ----
+2026-12-28 15:55:12 ET  INFO     End of day: all day-trade positions closed
+2026-12-28 15:55:12 ET  INFO     Account at the close: $922.97 (started the day at $924.44)
