@@ -1,7 +1,179 @@
 {
- "date": "2026-12-29",
- "picks": [],
- "events": [],
+ "date": "2026-12-30",
+ "picks": [
+  {
+   "symbol": "ABT",
+   "rvol": 13.54,
+   "side": "long",
+   "level": 113.13,
+   "atr": 2.0707,
+   "stop_dist": 0.2071,
+   "first_open": 110.58,
+   "first_close": 113.075,
+   "rank": 2,
+   "state": "missed: no room"
+  },
+  {
+   "symbol": "NRG",
+   "rvol": 7.21,
+   "side": "long",
+   "level": 112.34,
+   "atr": 3.6486,
+   "stop_dist": 0.3649,
+   "first_open": 110.58,
+   "first_close": 111.46,
+   "rank": 3,
+   "state": "no breakout"
+  },
+  {
+   "symbol": "AKAM",
+   "rvol": 4.1,
+   "side": "long",
+   "level": 127.79,
+   "atr": 4.5579,
+   "stop_dist": 0.4558,
+   "first_open": 125.94,
+   "first_close": 127.78,
+   "rank": 4,
+   "state": "missed: no room"
+  },
+  {
+   "symbol": "ETN",
+   "rvol": 3.75,
+   "side": "long",
+   "level": 335.45,
+   "atr": 9.885,
+   "stop_dist": 0.9885,
+   "first_open": 333.56,
+   "first_close": 334.775,
+   "rank": 5,
+   "state": "no breakout"
+  },
+  {
+   "symbol": "LYV",
+   "rvol": 3.05,
+   "side": "long",
+   "level": 194.9,
+   "atr": 4.0279,
+   "stop_dist": 0.4028,
+   "first_open": 194.04,
+   "first_close": 194.62,
+   "rank": 6,
+   "state": "no breakout"
+  },
+  {
+   "symbol": "DDOG",
+   "rvol": 2.72,
+   "side": "long",
+   "level": 200.24,
+   "atr": 9.8121,
+   "stop_dist": 0.9812,
+   "first_open": 197.37,
+   "first_close": 200.11,
+   "rank": 7,
+   "state": "missed: no room"
+  },
+  {
+   "symbol": "CRWD",
+   "rvol": 2.41,
+   "side": "long",
+   "level": 275.58,
+   "atr": 11.0888,
+   "stop_dist": 1.1089,
+   "first_open": 271.5,
+   "first_close": 275.26,
+   "rank": 9,
+   "state": "entered",
+   "detect_price": 275.6,
+   "notional": 184.70712000000003,
+   "detect_time": "09:35"
+  },
+  {
+   "symbol": "OKTA",
+   "rvol": 2.11,
+   "side": "long",
+   "level": 255.88,
+   "atr": 10.9896,
+   "stop_dist": 1.099,
+   "first_open": 248.79,
+   "first_close": 255.69,
+   "rank": 12,
+   "state": "entered",
+   "detect_price": 256.31,
+   "notional": 184.568831,
+   "detect_time": "09:35"
+  }
+ ],
+ "events": [
+  {
+   "time": "09:35",
+   "symbol": "OKTA",
+   "event": "entry order buy market",
+   "price": 256.31,
+   "aimed": 255.88,
+   "qty": 0.7201
+  },
+  {
+   "time": "09:35",
+   "symbol": "OKTA",
+   "event": "entry filled",
+   "price": 256.47,
+   "qty": 0.7201,
+   "stop": 255.37,
+   "aimed": 255.88,
+   "slippage_pct": 0.2306
+  },
+  {
+   "time": "09:35",
+   "symbol": "CRWD",
+   "event": "entry order buy market",
+   "price": 275.6,
+   "aimed": 275.58,
+   "qty": 0.6702
+  },
+  {
+   "time": "09:35",
+   "symbol": "CRWD",
+   "event": "entry filled",
+   "price": 275.704,
+   "qty": 0.6702,
+   "stop": 274.6,
+   "aimed": 275.58,
+   "slippage_pct": 0.045
+  },
+  {
+   "time": "09:35",
+   "symbol": "DDOG",
+   "event": "skipped: broke out while the 50% limit was full",
+   "price": 200.425
+  },
+  {
+   "time": "09:35",
+   "symbol": "OKTA",
+   "event": "stop moved to breakeven",
+   "price": 258.355,
+   "stop": 256.47
+  },
+  {
+   "time": "09:35",
+   "symbol": "AKAM",
+   "event": "skipped: broke out while the 50% limit was full",
+   "price": 127.855
+  },
+  {
+   "time": "09:35",
+   "symbol": "CRWD",
+   "event": "stop moved to breakeven",
+   "price": 276.96,
+   "stop": 275.7
+  },
+  {
+   "time": "09:36",
+   "symbol": "ABT",
+   "event": "skipped: broke out while the 50% limit was full",
+   "price": 113.1
+  }
+ ],
  "dry_run": false,
  "equity_at_start": 922.94
 }
