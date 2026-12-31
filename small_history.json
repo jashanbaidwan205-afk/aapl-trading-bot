@@ -223,5 +223,14 @@
   "stops_moved": 2,
   "dry_run": false,
   "pnl": -0.11
+ },
+ {
+  "date": "2026-12-31",
+  "equity_start": 922.81,
+  "equity_end": 919.36,
+  "entries": 3,
+  "stops_moved": 0,
+  "dry_run": false,
+  "pnl": -3.45
  }
 ]

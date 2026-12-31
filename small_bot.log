@@ -12513,3 +12513,19 @@ KeyError: 'timestamp'
 2026-12-30 15:00:25 ET  INFO     ---- Day trader 2026-12-30 phase close (dry_run=False); entries until 15:30, flat at 15:55 ----
 2026-12-30 15:55:05 ET  INFO     End of day: all day-trade positions closed
 2026-12-30 15:55:05 ET  INFO     Account at the close: $922.83 (started the day at $922.94)
+2026-12-31 09:10:58 ET  INFO     ---- Day trader 2026-12-31 phase day (dry_run=False); entries until 15:30, flat at 15:55 ----
+2026-12-31 09:12:18 ET  INFO     Prepared 503 stocks before the open
+2026-12-31 09:35:05 ET  INFO     Stocks in play for 2026-12-31: FCX(l,20.7x), WRB(l,7.32x), TSCO(s,4.9x), FLEX(s,4.52x), IR(s,4.22x), BXP(s,4.11x), GEHC(s,3.85x), FANG(s,3.61x), ETR(s,3.12x), CHRW(l,3.04x), XEL(l,2.87x), SWK(s,2.75x), CHTR(s,2.63x), PSX(l,2.27x), TPR(s,2.27x), MTB(l,2.23x), LNT(l,2.21x)
+2026-12-31 09:35:06 ET  INFO     Breakout: buy WRB x2.4763 at market (level 74.53, last 74.53, rank 2, rvol 7.3)
+2026-12-31 09:35:06 ET  INFO     Breakout: buy CHRW x1.2219 at market (level 151.04, last 151.04, rank 10, rvol 3.0)
+2026-12-31 09:35:19 ET  INFO     Entry filled: long WRB x2.4763 @ 74.83 -> stop 74.70
+2026-12-31 09:35:20 ET  WARNING  Stop for WRB x2.4763 @ 74.70 rejected (1 so far): {"code":42210000,"market_price":"74.16","message":"stop price must be less than current price","stop_price":"74.7"}
+2026-12-31 09:35:20 ET  INFO     Stopped out: WRB x2.4763 at market (price already past the stop 74.70)
+2026-12-31 09:35:20 ET  INFO     Entry filled: long CHRW x1.2219 @ 151.53 -> stop 151.08
+2026-12-31 09:35:20 ET  WARNING  Stop for CHRW x1.2219 @ 151.08 rejected (1 so far): {"code":42210000,"market_price":"150.39","message":"stop price must be less than current price","stop_price":"151.08"}
+2026-12-31 09:35:20 ET  INFO     Stopped out: CHRW x1.2219 at market (price already past the stop 151.08)
+2026-12-31 09:38:27 ET  INFO     Breakout: buy LNT x2.6269 at market (level 70.02, last 70.03, rank 17, rvol 2.2)
+2026-12-31 09:38:30 ET  INFO     Entry filled: long LNT x2.6269 @ 70.04 -> stop 69.92
+2026-12-31 15:00:31 ET  INFO     ---- Day trader 2026-12-31 phase close (dry_run=False); entries until 15:30, flat at 15:55 ----
+2026-12-31 15:55:04 ET  INFO     End of day: all day-trade positions closed
+2026-12-31 15:55:04 ET  INFO     Account at the close: $919.36 (started the day at $922.81)
