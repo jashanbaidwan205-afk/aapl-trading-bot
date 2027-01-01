@@ -12531,3 +12531,5 @@ KeyError: 'timestamp'
 2026-12-31 15:55:04 ET  INFO     Account at the close: $919.36 (started the day at $922.81)
 2027-01-01 09:11:08 ET  INFO     Market is closed today. Nothing to do.
 2027-01-01 09:11:33 ET  INFO     Market is closed today. Nothing to do.
+2027-01-01 09:12:47 ET  INFO     Market is closed today. Nothing to do.
+2027-01-01 09:13:26 ET  INFO     Market is closed today. Nothing to do.
